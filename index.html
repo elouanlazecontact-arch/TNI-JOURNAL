@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal · Deux TNI qui bousculent l'IA</title>
+<meta name="description" content="Enquête sur deux technologies numériques innovantes : le biocalculateur à neurones humains CL1 de Cortical Labs et l'olfaction numérique d'Osmo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: magazine d'enquête tech, sérieux et clair
+   IDEA: un hebdo papier — deux grands articles, rubriques, chiffres, encadrés
+   PICTURE: vraies photos de labo (neurones, orgue à parfums) en grand
+   COLOUR+TYPE: blanc, encre #121212, rouge #e3120b, ardoise #2e6f8e ; Source Serif 4 + Inter
+   LAYOUT: colonne de lecture 720px, bandeaux pleine largeur, chiffres en grille */
+:root{--bg:#fff;--ink:#121212;--muted:#5a5f66;--red:#e3120b;--slate:#2e6f8e;--pale:#e3ecf0;--rule:#e2e4e8;--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:var(--slate)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.read{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px var(--serif);flex:none}
+.logo span{background:var(--red);color:#fff;font:700 13px var(--sans);padding:4px 8px;border-radius:2px}
+.nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:10px 12px;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--pale);outline:none}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#haut"><span>TNI</span>Signal</a>
+    <nav class="nav" aria-label="Sommaire">
+      <a href="#cl1">Neurones</a>
+      <a href="#osmo">Odeurs</a>
+      <a href="#comparatif">Comparatif</a>
+      <a href="#sources">Sources</a>
+      <a href="#partager">Partager</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);max-width:16ch;letter-spacing:-.01em}
+.stand{font:400 clamp(18px,2vw,21px)/1.5 var(--serif);color:#2b2f33;max-width:62ch;margin:18px 0 0}
+.by{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:18px}
+.by b{color:var(--ink);font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(28px,4vw,44px)}
+.card{position:relative;display:block;text-decoration:none;color:#fff;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#1d2a30}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,0) 80%)}
+.card div{position:absolute;left:0;right:0;bottom:0;padding:clamp(16px,2.4vw,26px);z-index:1}
+.card small{display:block;font-size:13px;font-weight:600;opacity:.9;margin-bottom:6px}
+.card h2{font-size:clamp(22px,2.6vw,30px);color:#fff}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="haut">
+  <div class="wrap">
+    <span class="kick">Dossier · Technologies numériques innovantes</span>
+    <h1>L'IA sort du silicium : elle pense avec des neurones et elle sent les odeurs</h1>
+    <p class="stand">Un ordinateur dont les calculs passent par de vrais neurones humains, une intelligence artificielle capable de décrire, puis de recréer une odeur. Ces deux technologies ne relèvent plus de la science-fiction : elles sont déjà vendues. Enquête sur deux TNI qui repoussent les limites de l'IA.</p>
+    <div class="by"><span>Par <b>Elouan Laze</b>, journaliste</span><span>Décembre 2026</span><span>Lecture : 8 min</span></div>
+    <div class="duo">
+      <a class="card" href="#cl1">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=1200" alt="Coupe d'un organoïde cérébral humain vue au microscope à fluorescence" loading="eager">
+        <div><small>TNI n°1 · Calcul biologique</small><h2>Le CL1, l'ordinateur qui calcule avec des neurones humains</h2></div>
+      </a>
+      <a class="card" href="#osmo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=1200" alt="Orgue à parfums avec des centaines de flacons d'essences" loading="eager">
+        <div><small>TNI n°2 · Olfaction numérique</small><h2>Osmo, l'IA qui a appris à sentir</h2></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.art{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--rule)}
+.art h2.t{font-size:clamp(30px,4.4vw,46px);margin-top:4px}
+.chapo{font:600 clamp(18px,2vw,20px)/1.5 var(--serif);margin:18px 0 0}
+.art p{margin:0 0 1.05em}
+.art h3{font-size:clamp(22px,2.6vw,28px);margin:44px 0 14px}
+.fig{margin:32px 0}
+.fig img{width:100%;border-radius:6px;background:var(--pale);aspect-ratio:16/9;object-fit:cover}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.big{max-width:1180px;margin:34px auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink);margin:36px 0}
+.stat{padding:18px 16px 18px 0;border-bottom:1px solid var(--rule)}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat b{display:block;font:700 clamp(26px,3.2vw,36px)/1.1 var(--serif);color:var(--red);white-space:nowrap}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}}
+.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:#f6f8f9;border-radius:6px;padding:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--slate);color:#fff;font:700 18px var(--serif)}
+.steps strong{display:block;font-size:17px}
+.steps p{margin:2px 0 0;font-size:16px;color:#33383d}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair img{aspect-ratio:4/3}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
+.tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--red)}
+.tl time{display:block;font-weight:700;font-size:14px;color:var(--red)}
+.tl p{margin:2px 0 0;font-size:16px}
+.box{background:var(--pale);border-radius:6px;padding:clamp(20px,3vw,30px);margin:36px 0}
+.box h3{margin:0 0 12px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin-bottom:10px}
+.view{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:36px 0 0;font:400 19px/1.55 var(--serif)}
+.view b{display:block;font:600 13px var(--sans);color:var(--red);margin-bottom:6px}
+sup a{text-decoration:none;font-size:12px;font-weight:600;padding:0 2px}
+</style>
+
+<article class="art" id="cl1">
+  <div class="wrap read">
+    <span class="kick">TNI n°1 · Calcul biologique</span>
+    <h2 class="t">Le CL1, l'ordinateur qui calcule avec des neurones humains</h2>
+    <p class="chapo">La start-up australienne Cortical Labs commercialise depuis 2025 un ordinateur hybride : des neurones humains cultivés en laboratoire poussent sur une puce en silicium et participent au traitement de l'information. Bienvenue dans l'ère du « wetware ».</p>
+  </div>
+  <figure class="fig big wrap">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=1600" alt="Organoïde cérébral humain âgé de deux mois, coloré par immunofluorescence" loading="lazy">
+    <figcaption>Coupe d'un organoïde cérébral humain de deux mois, vue au microscope à fluorescence : en vert, des neurones immatures ; en rouge, des zones où naissent de nouveaux neurones. Ce type de culture de cellules nerveuses humaines est à la base du calcul biologique. Photo : NASA, domaine public, via Wikimedia Commons.</figcaption>
+  </figure>
+  <div class="wrap read">
+    <p>Le 2 mars 2025, au Mobile World Congress de Barcelone, Cortical Labs, une entreprise de Melbourne fondée en 2019, a présenté le CL1. Elle le décrit comme le premier ordinateur biologique « déployable par code » disponible dans le commerce<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>. Concrètement, un développeur peut écrire un programme qui envoie des signaux à des neurones vivants et récupère leurs réponses.</p>
+    <p>Chaque unité contient environ 800 000 neurones humains, obtenus en reprogrammant des cellules de peau ou de sang de donneurs adultes<sup><a href="#s3">3</a></sup>. L'objectif affiché est double : faire avancer la recherche sur le cerveau, et explorer une forme d'intelligence artificielle beaucoup plus sobre en énergie que les puces classiques.</p>
+
+    <div class="stats">
+      <div class="stat"><b>800 000</b><span>neurones humains par unité CL1</span></div>
+      <div class="stat"><b>35 000 $</b><span>prix d'achat d'une unité</span></div>
+      <div class="stat"><b>300 $</b><span>par semaine en location via le cloud</span></div>
+      <div class="stat"><b>6 mois</b><span>durée de vie maximale des neurones</span></div>
+    </div>
+
+    <h3>Comment ça marche ?</h3>
+    <ol class="steps">
+      <li><div><strong>Cultiver des neurones</strong><p>Des cellules souches humaines sont transformées en neurones, puis déposées sur une puce en silicium couverte d'électrodes<sup><a href="#s2">2</a></sup>.</p></div></li>
+      <li><div><strong>Les garder en vie</strong><p>Un circuit de perfusion joue le rôle de système de survie : il nourrit les cellules, filtre les déchets, régule la température et mélange les gaz<sup><a href="#s4">4</a></sup>.</p></div></li>
+      <li><div><strong>Leur parler en impulsions électriques</strong><p>La puce envoie des stimulations aux neurones et capte leurs réponses. Le système d'exploitation maison, baptisé biOS, simule un environnement et transmet ses informations directement aux cellules<sup><a href="#s5">5</a></sup>.</p></div></li>
+      <li><div><strong>Les entraîner</strong><p>En récompensant certains comportements, le réseau de neurones apprend une tâche. C'est ainsi que le prototype DishBrain a appris à jouer à Pong en 2022<sup><a href="#s3">3</a></sup>.</p></div></li>
+    </ol>
+
+    <figure class="fig pair">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neuron_in_tissue_culture.jpg?width=900" alt="Neurone cortical cultivé en laboratoire, coloré en vert" loading="lazy">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Manually_Stretching_Microelectrode_Array.jpg?width=900" alt="Matrice de microélectrodes tenue à la main en laboratoire" loading="lazy">
+      <figcaption>À gauche, un neurone cortical cultivé en laboratoire (Wikimedia Commons). À droite, une matrice de microélectrodes, le type de support qui permet de stimuler des neurones et d'enregistrer leur activité (photo : Kwayyy, Wikimedia Commons). Il s'agit d'illustrations du principe, pas du CL1 lui-même.</figcaption>
+    </figure>
+
+    <h3>Les dates clés</h3>
+    <ol class="tl">
+      <li><time>2019</time><p>Création de Cortical Labs à Melbourne<sup><a href="#s6">6</a></sup>.</p></li>
+      <li><time>2022</time><p>DishBrain, une culture d'environ 800 000 cellules cérébrales, apprend à jouer à Pong<sup><a href="#s7">7</a></sup>.</p></li>
+      <li><time>Avril 2023</time><p>Levée de fonds de 10 millions de dollars<sup><a href="#s8">8</a></sup>.</p></li>
+      <li><time>Mars 2025</time><p>Lancement commercial du CL1 au Mobile World Congress de Barcelone<sup><a href="#s2">2</a></sup>.</p></li>
+      <li><time>Février 2026</time><p>Une vidéo montre environ 200 000 neurones jouant à Doom, « comme un débutant » selon le chercheur Alon Loeffler<sup><a href="#s9">9</a></sup>.</p></li>
+      <li><time>Mars 2026</time><p>Le fonds Gobi Partners investit, et l'entreprise installe un pôle d'ingénierie et de fabrication en Malaisie<sup><a href="#s10">10</a></sup>. Cortical Labs travaille sur deux petits data centers biologiques, à Melbourne et à Singapour<sup><a href="#s11">11</a></sup>.</p></li>
+      <li><time>Avril 2026</time><p>Environ 120 unités CL1 font tourner un petit data center à Melbourne<sup><a href="#s12">12</a></sup>.</p></li>
+    </ol>
+
+    <h3>À quoi ça sert ?</h3>
+    <p><strong>Médicaments et maladies du cerveau.</strong> Le premier marché est la recherche pharmaceutique. Cortical Labs présente le CL1 comme une plateforme pour modéliser des maladies comme l'épilepsie ou Alzheimer<sup><a href="#s3">3</a></sup>. Son directeur scientifique, Brett Kagan, rappelle que la plupart des traitements neurologiques et psychiatriques échouent en essai clinique : tester des molécules sur de vrais neurones humains pourrait aider à repérer ces échecs plus tôt<sup><a href="#s4">4</a></sup>. Il avance aussi que la méthode réduit le recours aux tests sur les animaux<sup><a href="#s12">12</a></sup>.</p>
+    <p><strong>Une IA plus sobre.</strong> Le calcul biologique est présenté comme beaucoup moins gourmand en énergie que les puces classiques : une baie de 30 unités CL1 consomme entre 850 et 1 000 watts<sup><a href="#s7">7</a></sup>. Le fonctionnement par le cloud permet en plus aux chercheurs d'accéder à des neurones sans posséder de laboratoire<sup><a href="#s4">4</a></sup>.</p>
+
+    <div class="box">
+      <h3>Ce qui fait débat</h3>
+      <ul>
+        <li><strong>Des performances contestées.</strong> Pour la démonstration Doom, le chercheur indépendant Sean Cole relève que le logiciel pourrait « contourner » les neurones. Dans son code, le CL1 sert d'interface qui stimule les cellules et renvoie leur activité, sans effectuer lui-même de calcul<sup><a href="#s9">9</a></sup>.</li>
+        <li><strong>Le silicium garde l'avantage.</strong> Pour les calculs rapides et précis, les ordinateurs classiques restent bien meilleurs. Le chercheur Alysson Muotri (UC San Diego) doute qu'un réseau plat de neurones offre un vrai avantage<sup><a href="#s12">12</a></sup>.</li>
+        <li><strong>Une question éthique inédite.</strong> Des structures plus complexes, comme les organoïdes, pourraient un jour développer une forme de conscience, ce qui demanderait de nouvelles règles<sup><a href="#s12">12</a></sup>. Pour la chercheuse Silvia Velasco, cette inquiétude n'est pas fondée aujourd'hui, mais elle mérite d'être anticipée<sup><a href="#s4">4</a></sup>.</li>
+      </ul>
+    </div>
+
+    <p class="view"><b>Le regard du journaliste</b>Le CL1 ne va pas remplacer les cartes graphiques demain. Mais il change la question : et si l'IA de demain était hybride, mi-silicium, mi-vivant ? Pour la santé, l'enjeu est déjà concret. Pour l'éthique, le débat ne fait que commencer.</p>
+  </div>
+</article>
+
+<article class="art" id="osmo">
+  <div class="wrap read">
+    <span class="kick">TNI n°2 · Olfaction numérique</span>
+    <h2 class="t">Osmo, l'IA qui a appris à sentir</h2>
+    <p class="chapo">Les ordinateurs savent voir et entendre depuis des décennies. L'odorat, lui, restait hors de portée. La start-up américaine Osmo veut le numériser : analyser une odeur, la transformer en données, puis la recréer à distance.</p>
+  </div>
+  <figure class="fig big wrap">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=1600" alt="Orgue à parfums de la maison Fragonard à Grasse" loading="lazy">
+    <figcaption>Un « orgue à parfums » à Grasse, chez Fragonard : le poste de travail traditionnel des parfumeurs, qui assemblent à la main des centaines d'essences. C'est ce savoir-faire qu'Osmo veut assister par l'IA. Photo : Tristan Mimet, via Wikimedia Commons.</figcaption>
+  </figure>
+  <div class="wrap read">
+    <p>Osmo est née en janvier 2023, issue de travaux de recherche en apprentissage automatique menés chez Google<sup><a href="#s13">13</a></sup>. Son PDG, Alex Wiltschko, s'est fixé une mission : donner aux ordinateurs le sens de l'odorat<sup><a href="#s14">14</a></sup>.</p>
+    <p>Le point de départ est un article publié dans la revue <em>Science</em> en août 2023, avec le Monell Chemical Senses Center, l'Université de Reading et l'Université d'État de l'Arizona<sup><a href="#s15">15</a></sup>. L'équipe y présente la « Principal Odor Map », une carte des odeurs construite avec des réseaux de neurones en graphes. Le modèle a été entraîné sur environ 5 000 molécules issues de bases de données de parfumerie<sup><a href="#s16">16</a></sup>. La plupart du temps, il a décrit l'odeur de molécules mieux que le panéliste humain moyen<sup><a href="#s16">16</a></sup>.</p>
+
+    <div class="stats">
+      <div class="stat"><b>130 M$</b><span>levés au total, dont 70 M$ en 2026</span></div>
+      <div class="stat"><b>10 M+</b><span>annotations d'odeurs réalisées par des humains</span></div>
+      <div class="stat"><b>800 M</b><span>« jetons olfactifs » dans sa base de données</span></div>
+      <div class="stat"><b>8</b><span>molécules plus répulsives que le DEET contre les insectes</span></div>
+    </div>
+
+    <h3>Comment ça marche ?</h3>
+    <ol class="steps">
+      <li><div><strong>Lire l'odeur</strong><p>Un chromatographe en phase gazeuse couplé à un spectromètre de masse (GC-MS) décompose une odeur en ses molécules<sup><a href="#s17">17</a></sup>.</p></div></li>
+      <li><div><strong>La placer sur la carte</strong><p>L'IA situe ce profil sur la Principal Odor Map. Osmo la compare au codage RVB des couleurs, mais pour l'odorat<sup><a href="#s14">14</a></sup>.</p></div></li>
+      <li><div><strong>La réécrire</strong><p>Le modèle transmet la formule à un robot qui mélange les ingrédients pour recréer l'odeur ailleurs. Osmo appelle cela la « téléportation d'odeur »<sup><a href="#s17">17</a></sup>.</p></div></li>
+      <li><div><strong>Apprendre en continu</strong><p>Une trentaine de « nez » entraînés et environ 70 annotateurs décrivent les odeurs avec un vocabulaire standardisé. Ces descriptions sont croisées avec les analyses chimiques<sup><a href="#s18">18</a></sup>.</p></div></li>
+    </ol>
+
+    <figure class="fig pair">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GCMS_open.jpg?width=900" alt="Chromatographe en phase gazeuse couplé à un spectromètre de masse, porte ouverte" loading="lazy">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard_perfume_lab.JPG?width=900" alt="Laboratoire de parfumerie Fragonard à Èze" loading="lazy">
+      <figcaption>À gauche, un GC-MS, l'appareil qui « lit » la composition chimique d'une odeur (photo : Polimerek, licence GFDL, Wikimedia Commons). À droite, le laboratoire de parfumerie Fragonard à Èze (photo : BrokenSphere, Wikimedia Commons). Illustrations du principe, pas du matériel d'Osmo.</figcaption>
+    </figure>
+
+    <h3>Les dates clés</h3>
+    <ol class="tl">
+      <li><time>Janvier 2023</time><p>Création d'Osmo par d'anciens chercheurs de Google<sup><a href="#s13">13</a></sup>.</p></li>
+      <li><time>Août 2023</time><p>Publication de la Principal Odor Map dans <em>Science</em><sup><a href="#s15">15</a></sup>.</p></li>
+      <li><time>Mars 2025</time><p>La presse spécialisée relaie le processus de « téléportation d'odeur » entièrement numérisé<sup><a href="#s19">19</a></sup>.</p></li>
+      <li><time>Janvier 2026</time><p>Osmo affirme avoir publié en 2025 plus de brevets d'ingrédients de parfum que tous les grands acteurs du secteur réunis<sup><a href="#s20">20</a></sup>.</p></li>
+      <li><time>Février 2026</time><p>Levée de fonds de série B de 70 millions de dollars<sup><a href="#s21">21</a></sup>.</p></li>
+      <li><time>Novembre 2026</time><p>Osmo revendique une « intelligence olfactive de niveau humain » : son modèle serait aussi bon qu'une personne moyenne pour distinguer les odeurs, et qu'un parfumeur junior pour en créer<sup><a href="#s18">18</a></sup>.</p></li>
+    </ol>
+
+    <h3>À quoi ça sert ?</h3>
+    <p><strong>La parfumerie, d'abord.</strong> Osmo crée déjà des parfums pour des marques grand public, dont Procter &amp; Gamble<sup><a href="#s18">18</a></sup>. Son IA trie des milliards de molécules virtuelles pour prédire leur odeur, leur intensité et leur sécurité avant toute fabrication<sup><a href="#s20">20</a></sup>. L'entreprise ouvre en 2026 un site de production de 60 000 pieds carrés (environ 5 600 m²) à Elizabeth, dans le New Jersey<sup><a href="#s22">22</a></sup>.</p>
+    <p><strong>Des usages inattendus.</strong> Avec la plateforme StockX, Osmo repère les baskets contrefaites en comparant la chimie des matériaux. Grâce à une subvention de la Fondation Gates, elle a identifié huit substances qui repoussent mieux que le DEET les insectes porteurs de maladies<sup><a href="#s18">18</a></sup>.</p>
+    <p><strong>Demain, la santé ?</strong> Le diagnostic médical par l'odeur est vu comme le plus grand enjeu. D'autres pistes sont évoquées : la détection de menaces dans les aéroports ou d'aliments avariés<sup><a href="#s18">18</a></sup>. Le marché des technologies d'odeur numérique est estimé à 1,2 milliard de dollars en 2024, avec 2 milliards attendus en 2029<sup><a href="#s19">19</a></sup>.</p>
+
+    <div class="box">
+      <h3>Ce qui fait débat</h3>
+      <ul>
+        <li><strong>Des annonces peu documentées.</strong> Le spécialiste de l'odorat Avery Gilbert estime que certaines affirmations marketing ne sont pas prouvées, et que les brevets d'Osmo reposent surtout sur des panels humains. Alex Wiltschko répond que le modèle apprend de la perception humaine, comme un modèle de langage apprend du texte<sup><a href="#s18">18</a></sup>.</li>
+        <li><strong>Un résultat non vérifié.</strong> Osmo dit avoir battu les parfumeurs d'un grand groupe de biens de consommation, mais aucune source indépendante ne l'a confirmé<sup><a href="#s18">18</a></sup>.</li>
+        <li><strong>Le contexte compte.</strong> Pour le chercheur Michael Schmuker, une même molécule évoque des choses différentes selon la situation, ce que le modèle capte mal. Les capteurs doivent aussi progresser avant tout usage médical<sup><a href="#s18">18</a></sup>.</li>
+      </ul>
+    </div>
+
+    <p class="view"><b>Le regard du journaliste</b>Après l'image et le son, l'odeur devient une donnée. Osmo a déjà un vrai business dans le parfum. Reste à prouver, études indépendantes à l'appui, que son « nez artificiel » tiendra ses promesses dans la santé.</p>
+  </div>
+</article>
+
+<style>
+.band{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--rule)}
+.band h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:22px}
+.tbl{overflow-x:auto;border-top:3px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:14px;color:var(--muted);font-weight:600}
+tbody th{font-weight:600;width:22%}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0;width:auto}.stack tbody th{font-size:16px;padding-bottom:6px}.stack td::before{content:attr(data-l) " : ";font-weight:600;color:var(--muted)}}
+</style>
+<section class="band" id="comparatif">
+  <div class="wrap read">
+    <span class="kick">En un coup d'œil</span>
+    <h2>Deux TNI face à face</h2>
+    <div class="tbl">
+      <table class="stack">
+        <thead><tr><th>Critère</th><th>CL1 · Cortical Labs</th><th>Osmo</th></tr></thead>
+        <tbody>
+          <tr><th>Idée</th><td data-l="CL1">Calculer avec des neurones humains vivants</td><td data-l="Osmo">Numériser l'odorat grâce à l'IA</td></tr>
+          <tr><th>Pays</th><td data-l="CL1">Australie (Melbourne)</td><td data-l="Osmo">États-Unis (New Jersey)</td></tr>
+          <tr><th>Technologies</th><td data-l="CL1">Cellules souches, puce à électrodes, biOS</td><td data-l="Osmo">Réseaux de neurones en graphes, GC-MS, robotique</td></tr>
+          <tr><th>Lien avec l'IA</th><td data-l="CL1">Une « intelligence biologique » entraînable</td><td data-l="Osmo">Une IA qui prédit et crée des odeurs</td></tr>
+          <tr><th>Marché actuel</th><td data-l="CL1">Recherche biomédicale et pharmaceutique</td><td data-l="Osmo">Parfumerie et biens de consommation</td></tr>
+          <tr><th>Promesse</th><td data-l="CL1">Une IA bien plus économe en énergie</td><td data-l="Osmo">Le diagnostic médical par l'odeur</td></tr>
+          <tr><th>Principal frein</th><td data-l="CL1">Puissance de calcul réelle et éthique</td><td data-l="Osmo">Preuves indépendantes et capteurs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.src{columns:2 340px;column-gap:40px;padding:0;margin:0;list-style:none;counter-reset:n}
+.src li{break-inside:avoid;counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);font-size:15px;line-height:1.45;margin-bottom:12px}
+.src li::before{content:counter(n);font-weight:700;color:var(--red)}
+.src li:target{background:#fff4f3;border-radius:4px}
+.src a{overflow-wrap:anywhere}
+.src span{color:var(--muted)}
+.credits{margin-top:30px;font-size:14px;color:var(--muted)}
+.credits h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.credits ul{padding-left:18px;margin:0}
+</style>
+<section class="band" id="sources">
+  <div class="wrap">
+    <span class="kick">Vérifiable</span>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li id="s1"><div><a href="https://www.aol.com/news/world-first-computer-powered-human-124634911.html">‘Body in a box’: World's first computer powered by human brain cells</a> <span>— The Independent, mars 2025</span></div></li>
+      <li id="s2"><div><a href="https://www.livescience.com/technology/computing/worlds-1st-computer-that-combines-human-brain-with-silicon-now-available">World's first computer that combines human brain with silicon now available</a> <span>— Live Science, 2025</span></div></li>
+      <li id="s3"><div><a href="https://spectrum.ieee.org/biological-computer-for-sale">Biological computer for sale</a> <span>— IEEE Spectrum, 2025</span></div></li>
+      <li id="s4"><div><a href="https://www.livescience.com/technology/computing/worlds-1st-computer-that-combines-human-brain-with-silicon-now-available">Live Science (citations de Brett Kagan et Silvia Velasco)</a> <span>— 2025</span></div></li>
+      <li id="s5"><div><a href="https://heise.de/-10312614">CL1 is the first commercial computer with human brain cells</a> <span>— heise online, 2025</span></div></li>
+      <li id="s6"><div><a href="https://www.cbinsights.com/company/cortical-labs">Cortical Labs, fiche entreprise</a> <span>— CB Insights</span></div></li>
+      <li id="s7"><div><a href="https://connectsci.au/news/news-parent/3010/World-s-first-commercial-biological-computer">World's first commercial biological computer launched by Australian start up</a> <span>— Cosmos / CSIRO Publishing, 4 mars 2025</span></div></li>
+      <li id="s8"><div><a href="https://techcrunch.com/2023/04/19/cortical-labs-raises-10m-for-its-pong-playing-stem-cells-which-eventually-could-power-ai">Cortical Labs raises $10M for its Pong-playing stem cells</a> <span>— TechCrunch, 19 avril 2023</span></div></li>
+      <li id="s9"><div><a href="https://www.rdworldonline.com/the-neurons-playing-doom-are-actually-testing-a-theory-of-intelligence/">The neurons playing Doom are actually testing a theory of intelligence</a> <span>— R&amp;D World, 27 février 2026</span></div></li>
+      <li id="s10"><div><a href="https://www.gobi.vc/news/gobi-partners-backs-cortical-labs-to-advance-thenext-frontier-of-biological-intelligence">Gobi Partners backs Cortical Labs</a> <span>— communiqué Gobi Partners, 4 mars 2026</span></div></li>
+      <li id="s11"><div><a href="https://news.bloombergtax.com/health-law-and-business/human-brain-cells-run-new-data-centers-in-singapore-melbourne">Human Brain Cells Run New Data Centers in Singapore, Melbourne</a> <span>— Bloomberg, 9 mars 2026</span></div></li>
+      <li id="s12"><div><a href="https://www.euronews.com/next/2026/04/04/can-brain-cells-run-computers-this-startup-powers-data-centre-using-human-neurons">Can brain cells run computers?</a> <span>— Euronews Next, 4 avril 2026</span></div></li>
+      <li id="s13"><div><a href="https://spectrum.ieee.org/digital-smell">A new map of smells (Principal Odor Map)</a> <span>— IEEE Spectrum, 2023</span></div></li>
+      <li id="s14"><div><a href="https://osmo.ai/blog/science-paper-shows-osmo-ai-passes-the-sniff-test">Science Paper Shows Osmo AI Passes the Sniff Test</a> <span>— blog Osmo, 31 août 2023</span></div></li>
+      <li id="s15"><div><a href="https://prnewswire.com/news-releases/digital-olfaction-startup-osmo-introduces-scent-to-the-world-of-artificial-intelligence-in-breakthrough-science-paper-301915197.html">Osmo introduces scent to the world of AI in breakthrough Science paper</a> <span>— PR Newswire, 31 août 2023</span></div></li>
+      <li id="s16"><div><a href="https://www.popsci.com/science/teach-ai-how-to-smell/">Scientists are trying to teach AI how to smell</a> <span>— Popular Science, 2023</span></div></li>
+      <li id="s17"><div><a href="https://www.techradar.com/computing/artificial-intelligence/you-could-start-smelling-the-roses-from-far-away-using-ai">You could start smelling the roses from far away using AI</a> <span>— TechRadar</span></div></li>
+      <li id="s18"><div><a href="https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/">This smell startup says its AI nose is as good as a human's</a> <span>— MIT Technology Review, 18 novembre 2026</span></div></li>
+      <li id="s19"><div><a href="https://www.cosmeticsdesign.com/Article/2025/03/05/osmo-advances-ai-in-fragrance-with-scent-teleportation-tech">Osmo advances AI in fragrance with scent teleportation tech</a> <span>— CosmeticsDesign, 5 mars 2025</span></div></li>
+      <li id="s20"><div><a href="https://www.businesswire.com/news/home/20260127485556/en">Osmo's Olfactory Intelligence leads in fragrance ingredient patents</a> <span>— Business Wire, 27 janvier 2026</span></div></li>
+      <li id="s21"><div><a href="https://www.glossy.co/beauty/ai-powered-fragrance-company-osmo-raises-70-million-in-series-b-funding/">AI-powered fragrance company Osmo raises $70 million in Series B</a> <span>— Glossy, 4 février 2026</span></div></li>
+      <li id="s22"><div><a href="https://www.gcimagazine.com/home/article/22965261/osmo-osmo-accelerates-fragrance-innovation-through-ai-molecular-discovery-and-scalable-olfactory-intelligence-platform">Osmo accelerates fragrance innovation through AI</a> <span>— Global Cosmetic Industry, juin 2026</span></div></li>
+    </ol>
+    <div class="credits">
+      <h3>Crédits photos</h3>
+      <ul>
+        <li>Organoïde cérébral : NASA (jsc2024e006094), domaine public, via <a href="https://commons.wikimedia.org/wiki/File:Jsc2024e006094.jpg">Wikimedia Commons</a>.</li>
+        <li>Neurone en culture : <a href="https://commons.wikimedia.org/wiki/File:Neuron_in_tissue_culture.jpg">Wikimedia Commons</a>.</li>
+        <li>Matrice de microélectrodes : Kwayyy, <a href="https://commons.wikimedia.org/wiki/File:Manually_Stretching_Microelectrode_Array.jpg">Wikimedia Commons</a>.</li>
+        <li>Orgue à parfums, Grasse : Tristan Mimet, <a href="https://commons.wikimedia.org/wiki/File:Perfume_Organ_(181037189).jpeg">Wikimedia Commons</a>.</li>
+        <li>GC-MS : Polimerek, licence GFDL, <a href="https://commons.wikimedia.org/wiki/File:GCMS_open.jpg">Wikimedia Commons</a>.</li>
+        <li>Laboratoire Fragonard, Èze : BrokenSphere, <a href="https://commons.wikimedia.org/wiki/File:Fragonard_perfume_lab.JPG">Wikimedia Commons</a>.</li>
+      </ul>
+      <p>Les conditions de licence exactes de chaque photo figurent sur sa page Wikimedia Commons.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.share{padding:clamp(40px,6vw,72px) 0}
+.share .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.share h2{font-size:clamp(28px,3.8vw,40px)}
+.share p{color:#33383d;max-width:52ch}
+.url{display:inline-block;font-weight:600;font-size:17px;word-break:break-all;margin-top:6px}
+.qr{width:220px;height:220px;padding:12px;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.foot{border-top:1px solid var(--rule);padding:22px 0;font-size:14px;color:var(--muted)}
+@media(max-width:640px){.share .wrap{grid-template-columns:1fr;justify-items:start}}
+</style>
+<section class="share" id="partager">
+  <div class="wrap">
+    <div>
+      <span class="kick">Partager le dossier</span>
+      <h2>Scannez pour lire sur mobile</h2>
+      <p>Ce QR code mène directement à ce dossier. Pratique pour le projeter en présentation ou l'imprimer.</p>
+      <a class="url" id="url" href="https://signal-tni.netlify.app">signal-tni.netlify.app</a>
+    </div>
+    <img class="qr" src="qr.png" alt="QR code vers le site Signal" width="220" height="220">
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap">Signal · Dossier réalisé par Elouan Laze dans le cadre du Bachelor Tech, IA &amp; Innovation (Euridis), décembre 2026. Toutes les informations sont tirées des sources citées.</div>
+</footer>
+
+</body>
+</html>
