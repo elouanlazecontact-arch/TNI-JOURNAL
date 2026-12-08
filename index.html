@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal · Deux TNI qui bousculent l'IA</title>
-<meta name="claude:search" content="Magazine web d'enquête sur deux technologies numériques innovantes : un ordinateur biologique à neurones humains et une IA qui numérise l'odorat. Deux articles illustrés, chiffres clés, chronologies, comparatif, sources et QR code, avec un mode présentation discret. Mise en page de journal sur fond blanc.">
+<meta name="claude:search" content="Magazine web d'enquête sur deux technologies numériques innovantes : un ordinateur biologique à neurones humains et une IA qui numérise l'odorat. Couvertures photo pleine largeur, chiffres clés, frises chronologiques, comparatif, sources et QR code, avec un mode présentation discret. Mise en page de journal sur fond blanc.">
 <meta name="description" content="Dossier sur deux technologies numériques innovantes : le biocalculateur à neurones humains CL1 de Cortical Labs et l'olfaction numérique d'Osmo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: magazine d'enquête tech, sobre et professionnel
-   IDEA: un grand dossier de newsmagazine, avec repères de conférencier en marge
-   PICTURE: vraies photos de laboratoire en grand, recadrées proprement
-   COLOUR+TYPE: blanc, encre #121212, rouge #e3120b, ardoise #2e6f8e ; Source Serif 4 + Inter
-   LAYOUT: PC = rail de sommaire collant + colonne de lecture ; mobile = une colonne */
-:root{--ink:#121212;--muted:#5d636b;--red:#e3120b;--slate:#2e6f8e;--pale:#eef3f6;--paper:#f7f8f9;--rule:#e3e6ea;--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* VOICE: grand dossier de newsmagazine, sobre et professionnel
+   IDEA: un magazine imprimé en double page : couvertures photo bord à bord, colonnes, frises
+   PICTURE: photos de laboratoire pleine largeur, blocs chiffres, frises horizontales
+   COLOUR+TYPE: blanc, encre #121212, rouge #e3120b (CL1), ardoise #2e6f8e (Osmo) ; Source Serif 4 + Inter
+   LAYOUT: PC = grilles 2 à 4 colonnes sur 1440px ; mobile = une colonne */
+:root{--ink:#121212;--muted:#5d636b;--red:#e3120b;--slate:#2e6f8e;--pale:#eef3f6;--paper:#f6f7f8;--rule:#e3e6ea;--acc:var(--red);--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:light}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:var(--slate);text-underline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(18px,4vw,64px)}
 h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1.05em}
 .kw{font-weight:600;background:linear-gradient(transparent 62%,#fde3e1 62%);padding:0 1px}
+#osmo .kw{background:linear-gradient(transparent 62%,#d9e9f1 62%)}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:12px}
+sup a{text-decoration:none;font-size:11.5px;font-weight:600;padding:0 2px}
 :focus-visible{outline:3px solid var(--slate);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -34,14 +38,23 @@ h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0;le
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 23px var(--serif);flex:none}
-.logo span{background:var(--red);color:#fff;font:700 12px var(--sans);padding:4px 7px;border-radius:3px;letter-spacing:.02em}
+.logo span{background:var(--red);color:#fff;font:700 12px var(--sans);padding:4px 7px;border-radius:3px}
 .nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:none;text-decoration:none;color:#30353a;font-size:14.5px;font-weight:500;padding:10px 14px;border-radius:999px}
 .nav a:hover{background:var(--pale)}
 .nav a.on{background:var(--ink);color:#fff}
 .bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
-@media(max-width:700px){.top .wrap{gap:12px}.nav a{padding:10px 10px;font-size:14px}}
+@media(max-width:700px){.top .wrap{gap:12px}.nav a{padding:10px;font-size:14px}}
+.rp{display:flex;width:fit-content;align-items:center;gap:6px;font:600 11.5px var(--sans);color:#9aa1a9;margin-bottom:10px}
+.rp::before{content:attr(data-n);display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid #d5d9de;border-radius:999px;font-size:11px;color:#8a919a}
+.light .rp{color:rgba(255,255,255,.7)}.light .rp::before{border-color:rgba(255,255,255,.45);color:rgba(255,255,255,.8)}
+.note{display:none}
+body.pres .rp{color:var(--red)}
+body.pres .rp::before{background:var(--red);border-color:var(--red);color:#fff}
+body.pres .note{display:block;border:1px dashed #e8b4b0;background:#fff8f7;border-radius:8px;padding:12px 16px;margin:12px 0 20px;font-size:15px;line-height:1.55;color:#4a2a27;max-width:760px}
+.note>b{display:block;font-size:12px;color:var(--red);margin-bottom:4px}
+.note ul{margin:0;padding-left:18px}
 </style>
 <header class="top">
   <div class="wrap">
@@ -59,84 +72,69 @@ h1,h2,h3{font-family:var(--serif);line-height:1.08;text-wrap:balance;margin:0;le
 </header>
 
 <style>
-/* Repères de présentation : discrets par défaut, développés en mode présentation */
-.rp{display:flex;width:fit-content;align-items:center;gap:6px;font:600 11.5px var(--sans);color:#9aa1a9;letter-spacing:.02em;margin-bottom:10px}
-.rp::before{content:attr(data-n);display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid #d5d9de;border-radius:999px;font-size:11px;color:#8a919a}
-.note{display:none}
-body.pres .rp{color:var(--red)}
-body.pres .rp::before{background:var(--red);border-color:var(--red);color:#fff}
-body.pres .note{display:block;border:1px dashed #e8b4b0;background:#fff8f7;border-radius:8px;padding:12px 16px;margin:14px 0 22px;font-size:15px;line-height:1.55;color:#4a2a27}
-.note>b{display:block;font-size:12px;color:var(--red);margin-bottom:4px}
-.note ul{margin:0;padding-left:18px}
-body.pres .kw{background:linear-gradient(transparent 55%,#fbc9c4 55%)}
-</style>
-
-<style>
-.hero{padding:clamp(36px,6vw,84px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--rule)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.kick{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-bottom:14px}
-.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04}
-.stand{font:400 clamp(18px,1.7vw,21px)/1.55 var(--serif);color:#2b2f33;margin:20px 0 0;max-width:56ch}
-.by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 64px),860px);border-bottom:1px solid var(--rule)}
+.htext{display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,5vw,80px) clamp(18px,4vw,72px) clamp(36px,5vw,80px) max(clamp(18px,4vw,64px),calc((100vw - 1440px)/2 + 64px))}
+.hero h1{font-size:clamp(38px,4.4vw,72px);line-height:1.03}
+.stand{font:400 clamp(18px,1.5vw,22px)/1.55 var(--serif);color:#2b2f33;margin:22px 0 0;max-width:34em}
+.by{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
 .by b{color:var(--ink);font-weight:600}
-.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:#fff}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:#fff}
 .btn.dark{background:var(--ink);color:#fff}
-.btn:hover{transform:translateY(-1px)}
-.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
-.tile{position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--pale);text-decoration:none;color:#fff;box-shadow:0 18px 40px -22px rgba(18,18,18,.45)}
-.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
-.tile:hover img{transform:scale(1.04)}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 58%)}
-.tile div{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;z-index:1}
-.tile small{display:block;font-size:12px;font-weight:600;opacity:.92}
-.tile strong{display:block;font:700 clamp(18px,1.7vw,23px)/1.15 var(--serif);margin-top:3px}
-.t1{grid-column:1/3;aspect-ratio:16/8}
-.t2{aspect-ratio:4/3}
-.t3{aspect-ratio:4/3;background:#121212;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
-.t3::after{display:none}
-.t3 b{font:700 clamp(30px,3.4vw,44px)/1 var(--serif);color:#fff}
-.t3 span{font-size:14px;color:#c9ced4;margin-top:8px;line-height:1.4}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.collage{order:2}}
+.hpics{display:grid;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:4px;background:#fff}
+.hpic{position:relative;display:block;overflow:hidden;background:#1b2328;color:#fff;text-decoration:none;min-height:220px}
+.hpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.hpic:hover img{transform:scale(1.04)}
+.hpic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0) 60%)}
+.hpic div{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.4vw,34px);z-index:1}
+.hpic small{display:block;font-size:13px;font-weight:600;opacity:.92}
+.hpic strong{display:block;font:700 clamp(22px,2.2vw,34px)/1.12 var(--serif);margin-top:4px;max-width:20ch}
+.hrow{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+@media(max-width:960px){.hero{grid-template-columns:1fr;min-height:0}.htext{padding:36px clamp(18px,4vw,48px)}.hpics{grid-template-rows:auto auto}.hpic{min-height:260px}}
+@media(max-width:560px){.hrow{grid-template-columns:1fr}}
 </style>
-<section class="hero" id="haut" data-step>
-  <div class="wrap">
-    <div>
-      <span class="rp" data-n="1">Accroche</span>
-      <div class="note"><b>À dire (30 s)</b><ul><li>Se présenter : « Je suis journaliste, aujourd'hui je vous parle de deux TNI. »</li><li>Question au public : « Et si un ordinateur pouvait penser avec de vrais neurones, ou sentir une odeur ? »</li><li>Annoncer le plan : les TNI, le CL1, Osmo, le comparatif, la conclusion.</li></ul></div>
-      <span class="kick">Dossier · Technologies numériques innovantes</span>
-      <h1>L'IA sort du silicium&nbsp;: elle pense avec des neurones et elle sent les odeurs</h1>
-      <p class="stand">Un ordinateur dont les calculs passent par de <span class="kw">vrais neurones humains</span>. Une <span class="kw">intelligence artificielle capable de sentir</span>, puis de recréer une odeur. Ces deux technologies ne relèvent plus de la science-fiction : elles sont déjà commercialisées.</p>
-      <div class="by"><span>Par <b>Elouan Laze</b>, journaliste</span><span>Décembre 2026</span><span>Lecture : 10 min</span></div>
-      <div class="go"><a class="btn dark" href="#cl1">Lire le dossier</a><a class="btn" href="#partager">QR code</a></div>
-    </div>
-    <div class="collage">
-      <a class="tile t1" href="#cl1">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=1400" alt="Coupe d'un organoïde cérébral humain vue au microscope à fluorescence">
-        <div><small>TNI n°1 · Calcul biologique</small><strong>Le CL1, l'ordinateur à neurones humains</strong></div>
-      </a>
-      <a class="tile t2" href="#osmo">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=900" alt="Orgue à parfums avec des centaines de flacons d'essences">
+<section class="hero" id="haut">
+  <div class="htext">
+    <span class="rp" data-n="1">Accroche</span>
+    <div class="note"><b>À dire (30 s)</b><ul><li>Se présenter : « Je suis journaliste, aujourd'hui je vous parle de deux TNI. »</li><li>Question au public : « Et si un ordinateur pouvait penser avec de vrais neurones, ou sentir une odeur ? »</li><li>Annoncer le plan : les TNI, le CL1, Osmo, le comparatif, la conclusion.</li></ul></div>
+    <span class="kick">Dossier · Technologies numériques innovantes</span>
+    <h1>L'IA sort du silicium&nbsp;: elle pense avec des neurones et elle sent les odeurs</h1>
+    <p class="stand">Un ordinateur dont les calculs passent par de <span class="kw">vrais neurones humains</span>. Une <span class="kw">intelligence artificielle capable de sentir</span>, puis de recréer une odeur. Ces deux technologies ne relèvent plus de la science-fiction : elles sont déjà commercialisées.</p>
+    <div class="by"><span>Par <b>Elouan Laze</b>, journaliste</span><span>Décembre 2026</span><span>Lecture : 10 min</span></div>
+    <div class="go"><a class="btn dark" href="#cl1">Lire le dossier</a><a class="btn" href="#partager">QR code</a></div>
+  </div>
+  <div class="hpics">
+    <a class="hpic" href="#cl1">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=1600" alt="Coupe d'un organoïde cérébral humain vue au microscope à fluorescence">
+      <div><small>TNI n°1 · Calcul biologique</small><strong>Le CL1, l'ordinateur à neurones humains</strong></div>
+    </a>
+    <div class="hrow">
+      <a class="hpic" href="#osmo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=1000" alt="Orgue à parfums avec des centaines de flacons d'essences">
         <div><small>TNI n°2 · Olfaction</small><strong>Osmo, l'IA qui sent</strong></div>
       </a>
-      <div class="tile t3"><b>2</b><span>technologies déjà vendues, qui relient l'IA au vivant et aux sens</span></div>
+      <a class="hpic" href="#comparatif">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GCMS_open.jpg?width=1000" alt="Appareil de laboratoire GC-MS">
+        <div><small>Face à face</small><strong>Deux TNI comparées</strong></div>
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-.intro{padding:clamp(40px,6vw,80px) 0;background:var(--paper);border-bottom:1px solid var(--rule)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
-.intro h2{font-size:clamp(28px,3.4vw,42px)}
-.intro p{margin:0 0 1em}
-.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
-.crit div{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px}
-.crit b{display:block;font:700 19px var(--serif);margin-bottom:4px}
-.crit span{font-size:15px;color:#3b4046;line-height:1.5;display:block}
-@media(max-width:900px){.intro .wrap{grid-template-columns:1fr}}
-@media(max-width:620px){.crit{grid-template-columns:1fr}}
+.intro{padding:clamp(48px,6vw,96px) 0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,96px);align-items:start}
+.intro h2{font-size:clamp(30px,3.4vw,50px)}
+.intro .lead{font:400 clamp(18px,1.5vw,21px)/1.6 var(--serif);max-width:44em}
+.crit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.crit div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px;border-top:4px solid var(--ink)}
+.crit div:nth-child(2){border-top-color:var(--red)}.crit div:nth-child(3){border-top-color:var(--slate)}
+.crit b{display:block;font:700 22px var(--serif);margin-bottom:6px}
+.crit span{font-size:15.5px;color:#3b4046;line-height:1.55;display:block}
+@media(max-width:960px){.intro .wrap{grid-template-columns:1fr}}
+@media(max-width:640px){.crit{grid-template-columns:1fr}}
 </style>
-<section class="intro" id="intro" data-step>
+<section class="intro" id="intro">
   <div class="wrap">
     <div>
       <span class="rp" data-n="2">Définition et choix</span>
@@ -144,8 +142,8 @@ body.pres .kw{background:linear-gradient(transparent 55%,#fbc9c4 55%)}
       <h2>Une TNI, c'est quoi&nbsp;?</h2>
     </div>
     <div>
-      <div class="note"><b>À dire (45 s)</b><ul><li>Définir simplement : une TNI est une technologie numérique récente qui change une façon de faire.</li><li>Expliquer le choix : j'ai voulu des TNI <b>atypiques</b>, loin des chatbots, mais bien liées à la <b>Tech</b>, à l'<b>IA</b> et à l'<b>innovation</b>.</li><li>Transition : « Commençons par la plus troublante : un ordinateur vivant. »</li></ul></div>
-      <p>Une <span class="kw">technologie numérique innovante</span> (TNI) est une technologie récente qui transforme la manière de produire, de travailler ou de vivre. Pour ce dossier, j'ai écarté les sujets déjà très connus comme les chatbots, pour retenir deux innovations <span class="kw">atypiques</span>, qui font sortir l'IA de l'écran.</p>
+      <div class="note"><b>À dire (45 s)</b><ul><li>Définir simplement : une TNI est une technologie numérique récente qui change une façon de faire.</li><li>Expliquer le choix : des TNI <b>atypiques</b>, loin des chatbots, mais liées à la <b>Tech</b>, à l'<b>IA</b> et à l'<b>innovation</b>.</li><li>Transition : « Commençons par la plus troublante : un ordinateur vivant. »</li></ul></div>
+      <p class="lead">Une <span class="kw">technologie numérique innovante</span> (TNI) est une technologie récente qui transforme la manière de produire, de travailler ou de vivre. Pour ce dossier, j'ai écarté les sujets déjà très connus comme les chatbots, pour retenir deux innovations <span class="kw">atypiques</span>, qui font sortir l'IA de l'écran.</p>
       <div class="crit">
         <div><b>Tech</b><span>Du matériel nouveau : puce à électrodes, capteurs chimiques, robots.</span></div>
         <div><b>IA</b><span>Des modèles qui apprennent, que ce soit avec des neurones vivants ou à partir d'odeurs.</span></div>
@@ -156,248 +154,329 @@ body.pres .kw{background:linear-gradient(transparent 55%,#fbc9c4 55%)}
 </section>
 
 <style>
-.art{padding:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--rule)}
-.ahead{max-width:900px}
-.ahead h2{font-size:clamp(32px,4.4vw,54px);margin-top:2px}
-.chapo{font:600 clamp(18px,1.8vw,21px)/1.55 var(--serif);margin:20px 0 0;max-width:62ch;color:#22262a}
-.cover{margin:clamp(28px,4vw,48px) 0}
-.cover img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:12px;background:var(--pale)}
-figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
-.body{display:grid;grid-template-columns:220px minmax(0,760px);gap:clamp(32px,5vw,80px);justify-content:center}
-.rail{position:sticky;top:96px;align-self:start;font-size:14px}
-.rail p{font-weight:700;font-size:12px;color:var(--muted);margin:0 0 10px}
-.rail a{display:block;text-decoration:none;color:#4a5057;padding:7px 0 7px 14px;border-left:2px solid var(--rule)}
-.rail a:hover{color:var(--ink)}
-.rail a.on{color:var(--ink);font-weight:600;border-left-color:var(--red)}
-.col p{margin:0 0 1.1em}
-.col h3{font-size:clamp(24px,2.6vw,30px);margin:52px 0 16px;padding-top:4px}
-.col h3:first-child{margin-top:0}
-@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);margin:36px 0 8px}
-.stat{padding:20px 16px 20px 0;border-bottom:1px solid var(--rule)}
-.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
-.stat b{display:block;font:700 clamp(26px,2.8vw,36px)/1.1 var(--serif);color:var(--red);white-space:nowrap}
-.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}}
-.steps{list-style:none;padding:0;margin:20px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--slate);color:#fff;font:700 16px var(--serif);margin-bottom:10px}
-.steps strong{display:block;font-size:17px}
-.steps p{margin:4px 0 0!important;font-size:15.5px;color:#33383d;line-height:1.55}
-@media(max-width:620px){.steps{grid-template-columns:1fr}}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:36px 0}
-.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--pale)}
-.pair figcaption{grid-column:1/-1;margin-top:0}
-@media(max-width:560px){.pair{grid-template-columns:1fr}}
-.tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--rule)}
-.tl li{position:relative;padding:0 0 20px 24px}
-.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--red)}
-.tl time{display:block;font-weight:700;font-size:14px;color:var(--red)}
-.tl p{margin:2px 0 0!important;font-size:16px}
-.uses{display:grid;gap:14px;margin-top:6px}
-.use{display:grid;grid-template-columns:4px minmax(0,1fr);gap:16px}
-.use::before{content:"";background:var(--slate);border-radius:4px}
-.use p{margin:0!important}
-.box{background:var(--pale);border-radius:12px;padding:clamp(20px,3vw,32px);margin:44px 0}
-.box h3{margin:0 0 14px!important}
-.box ul{margin:0;padding-left:20px}
-.box li{margin-bottom:12px}
-.view{border-left:4px solid var(--red);padding:6px 0 6px 20px;margin:40px 0 0;font:400 clamp(18px,1.8vw,21px)/1.55 var(--serif)}
-.view b{display:block;font:600 13px var(--sans);color:var(--red);margin-bottom:6px}
-sup a{text-decoration:none;font-size:11.5px;font-weight:600;padding:0 2px}
+.art{border-bottom:1px solid var(--rule)}
+#osmo{--acc:var(--slate)}
+.cover{position:relative;min-height:min(82vh,760px);display:flex;align-items:flex-end;background:#151b1f;color:#fff;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,14,.86) 0%,rgba(10,12,14,.55) 45%,rgba(10,12,14,.05) 80%),linear-gradient(to top,rgba(10,12,14,.6),rgba(10,12,14,0) 50%)}
+.cover .wrap{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:clamp(36px,5vw,72px)}
+.cover .kick{color:#fff;background:var(--acc);padding:5px 10px;border-radius:3px}
+.cover h2{font-size:clamp(36px,5vw,76px);max-width:15ch;color:#fff;line-height:1.02}
+.cover .chapo{font:400 clamp(18px,1.6vw,23px)/1.5 var(--serif);max-width:36em;margin:20px 0 0;color:#e7eaed}
+.cap{font-size:13.5px;color:var(--muted);line-height:1.5;padding-top:12px;padding-bottom:12px}
+.sec{padding:clamp(48px,6vw,96px) 0}
+.sec.alt{background:var(--paper)}
+.sec h3{font-size:clamp(28px,2.8vw,42px);margin-bottom:18px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.prose{font-size:18px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--paper);border-radius:14px;padding:clamp(18px,2vw,28px);border-left:5px solid var(--acc)}
+.stat b{display:block;font:700 clamp(32px,3.4vw,52px)/1 var(--serif);color:var(--acc);white-space:nowrap}
+.stat span{display:block;font-size:15px;color:var(--muted);margin-top:10px;line-height:1.4}
+.side img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-top:14px;background:var(--pale)}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.head2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin-bottom:28px}
+.head2 p{color:#3b4046;font-size:17px;margin:0}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font:700 19px var(--serif);margin-bottom:16px}
+.steps strong{display:block;font:700 20px/1.25 var(--serif)}
+.steps p{margin:8px 0 0;font-size:15.5px;color:#33383d;line-height:1.55}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.figs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--pale)}
+.figs figcaption{grid-column:1/-1;margin-top:0}
+.htl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:18px;border-top:2px solid var(--rule)}
+.htl li{position:relative;padding-top:26px}
+.htl li::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+.htl time{display:block;font:700 22px var(--serif);color:var(--acc);line-height:1.1;margin-bottom:6px;white-space:nowrap}
+.htl p{margin:0;font-size:15px;line-height:1.5;color:#2f3439}
+.uses{display:grid;gap:16px}
+.use{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:24px}
+.use h4{margin:0 0 6px;font:700 21px/1.25 var(--serif)}
+.use p{margin:0;font-size:16px}
+.tall{position:sticky;top:88px;margin:0}
+.tall img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--pale)}
+.debate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.debate div{background:#fff;border-radius:14px;padding:24px;border:1px solid var(--rule);border-top:4px solid var(--acc)}
+.debate b{display:block;font:700 20px/1.25 var(--serif);margin-bottom:8px}
+.debate p{margin:0;font-size:15.5px;color:#33383d}
+.view{margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;font:400 clamp(20px,2vw,28px)/1.45 var(--serif);max-width:1100px}
+.view::before{content:"«";font:700 90px/0.8 var(--serif);color:var(--acc)}
+.view b{display:block;font:600 13px var(--sans);color:var(--acc);margin-bottom:8px}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.debate{grid-template-columns:1fr}}
+@media(max-width:960px){.split,.split.rev,.head2{grid-template-columns:1fr}.tall{position:static}.tall img{aspect-ratio:16/10}
+  .htl{grid-auto-flow:row;grid-auto-columns:auto;border-top:0;border-left:2px solid var(--rule);gap:0}.htl li{padding:0 0 22px 26px}.htl li::before{left:-8px;top:4px}}
+@media(max-width:640px){.steps,.figs{grid-template-columns:1fr}.figs img:nth-of-type(3){display:none}.cover{min-height:560px}.cover::after{background:linear-gradient(to top,rgba(10,12,14,.92) 10%,rgba(10,12,14,.35) 70%,rgba(10,12,14,.15))}.view{grid-template-columns:1fr}.view::before{display:none}}
 </style>
 
 <article class="art" id="cl1">
-  <div class="wrap">
-    <div class="ahead">
+  <header class="cover light">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=2400" alt="Organoïde cérébral humain de deux mois, coloré par immunofluorescence" loading="lazy">
+    <div class="wrap">
       <span class="rp" data-n="3">CL1 · Présentation</span>
       <span class="kick">TNI n°1 · Calcul biologique</span>
       <h2>Le CL1, l'ordinateur qui calcule avec des neurones humains</h2>
-      <p class="chapo">La start-up australienne Cortical Labs vend depuis 2025 un ordinateur hybride : des neurones humains cultivés en laboratoire poussent sur une puce en silicium et participent au traitement de l'information. Bienvenue dans l'ère du <span class="kw">« wetware »</span>.</p>
+      <p class="chapo">La start-up australienne Cortical Labs vend depuis 2025 un ordinateur hybride : des neurones humains cultivés en laboratoire poussent sur une puce en silicium et participent au traitement de l'information. Bienvenue dans l'ère du « wetware ».</p>
     </div>
-    <figure class="cover">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jsc2024e006094.jpg?width=2000" alt="Organoïde cérébral humain de deux mois, coloré par immunofluorescence" loading="lazy">
-      <figcaption>Coupe d'un organoïde cérébral humain de deux mois, vue au microscope à fluorescence : en vert, des neurones immatures ; en rouge, des zones où naissent de nouveaux neurones. Ce type de culture de cellules nerveuses humaines est à la base du calcul biologique. Photo : NASA, domaine public, via Wikimedia Commons.</figcaption>
-    </figure>
-    <div class="body">
-      <nav class="rail" aria-label="Dans cet article">
-        <p>Dans cet article</p>
-        <a href="#cl1-quoi">L'essentiel</a>
-        <a href="#cl1-comment">Comment ça marche</a>
-        <a href="#cl1-dates">Les dates clés</a>
-        <a href="#cl1-usages">À quoi ça sert</a>
-        <a href="#cl1-debat">Ce qui fait débat</a>
-      </nav>
-      <div class="col">
-        <div class="note"><b>À dire (1 min)</b><ul><li>Mots clés : <b>Cortical Labs</b>, <b>Melbourne</b>, <b>CL1</b>, <b>800 000 neurones humains</b>, <b>calcul biologique</b>.</li><li>Phrase choc : « C'est le premier ordinateur au monde, vendu dans le commerce, qui calcule avec des neurones humains. »</li><li>Montrer la photo : c'est une culture de neurones, pas le CL1 lui-même.</li></ul></div>
-        <h3 id="cl1-quoi">L'essentiel</h3>
+  </header>
+  <div class="wrap cap">Coupe d'un organoïde cérébral humain de deux mois, au microscope à fluorescence : en vert, des neurones immatures ; en rouge, des zones où naissent de nouveaux neurones. Photo : NASA, domaine public, via Wikimedia Commons.</div>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="note"><b>À dire (1 min)</b><ul><li>Mots clés : <b>Cortical Labs</b>, <b>Melbourne</b>, <b>CL1</b>, <b>800 000 neurones humains</b>, <b>calcul biologique</b>.</li><li>Phrase choc : « C'est le premier ordinateur au monde, vendu dans le commerce, qui calcule avec des neurones humains. »</li><li>Préciser : les photos montrent des cultures de neurones, pas le CL1 lui-même.</li></ul></div>
+        <span class="kick">L'essentiel</span>
+        <h3>Un ordinateur à moitié vivant, déjà en vente</h3>
         <p>Le 2 mars 2025, au Mobile World Congress de Barcelone, <span class="kw">Cortical Labs</span>, une entreprise de Melbourne fondée en 2019, a présenté le <span class="kw">CL1</span>. Elle le décrit comme le premier ordinateur biologique « déployable par code » disponible dans le commerce<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup>. Concrètement, un développeur peut écrire un programme qui envoie des signaux à des neurones vivants et récupère leurs réponses.</p>
         <p>Chaque unité contient environ <span class="kw">800 000 neurones humains</span>, obtenus en reprogrammant des cellules de peau ou de sang de donneurs adultes<sup><a href="#s3">3</a></sup>. L'objectif est double : faire avancer la recherche sur le cerveau, et explorer une forme d'IA beaucoup plus sobre en énergie.</p>
+      </div>
+      <div class="side">
         <div class="stats">
           <div class="stat"><b>800 000</b><span>neurones humains par unité</span></div>
           <div class="stat"><b>35 000 $</b><span>prix d'achat d'une unité</span></div>
           <div class="stat"><b>300 $</b><span>par semaine en location cloud</span></div>
           <div class="stat"><b>6 mois</b><span>durée de vie maximale des neurones</span></div>
         </div>
-
-        <h3 id="cl1-comment"><span class="rp" data-n="4">CL1 · Fonctionnement</span><br>Comment ça marche&nbsp;?</h3>
-        <div class="note"><b>À dire (1 min 30)</b><ul><li>Dérouler les 4 étapes : <b>cultiver</b>, <b>maintenir en vie</b>, <b>stimuler</b>, <b>entraîner</b>.</li><li>Image simple : « La puce est le traducteur entre le code et les neurones. »</li><li>Citer l'exemple marquant : <b>Pong en 2022</b>.</li></ul></div>
-        <ol class="steps">
-          <li><strong>Cultiver des neurones</strong><p>Des cellules souches humaines deviennent des neurones, déposés sur une puce en silicium couverte d'électrodes<sup><a href="#s2">2</a></sup>.</p></li>
-          <li><strong>Les garder en vie</strong><p>Un circuit de perfusion nourrit les cellules, filtre les déchets, règle la température et mélange les gaz<sup><a href="#s4">4</a></sup>.</p></li>
-          <li><strong>Leur parler en impulsions</strong><p>La puce stimule les neurones et capte leurs réponses. Le système maison, <span class="kw">biOS</span>, simule un environnement et l'envoie aux cellules<sup><a href="#s5">5</a></sup>.</p></li>
-          <li><strong>Les entraîner</strong><p>En récompensant certains comportements, le réseau apprend une tâche. Le prototype DishBrain a ainsi appris à jouer à <span class="kw">Pong</span> en 2022<sup><a href="#s3">3</a></sup>.</p></li>
-        </ol>
-        <figure class="pair">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neuron_in_tissue_culture.jpg?width=1000" alt="Neurone cortical cultivé en laboratoire, coloré en vert" loading="lazy">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Manually_Stretching_Microelectrode_Array.jpg?width=1000" alt="Matrice de microélectrodes tenue à la main en laboratoire" loading="lazy">
-          <figcaption>À gauche, un neurone cultivé en laboratoire (Wikimedia Commons). À droite, une matrice de microélectrodes, le support qui permet de stimuler des neurones et d'enregistrer leur activité (photo : Kwayyy, Wikimedia Commons). Illustrations du principe, pas du CL1 lui-même.</figcaption>
+        <figure style="margin:0">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/MAP2-tau_in_neurons.jpg?width=1200" alt="Neurones cultivés en laboratoire, colorés en vert et rouge" loading="lazy">
+          <figcaption>Neurones cultivés en laboratoire, colorés pour révéler leurs prolongements. Photo : GerryShaw, Wikimedia Commons.</figcaption>
         </figure>
-
-        <h3 id="cl1-dates"><span class="rp" data-n="5">CL1 · Dates clés</span><br>Les dates clés</h3>
-        <div class="note"><b>À dire (45 s)</b><ul><li>Ne pas tout lire : retenir <b>2019</b> (création), <b>2022</b> (Pong), <b>2025</b> (lancement), <b>2026</b> (Doom et data centers).</li></ul></div>
-        <ol class="tl">
-          <li><time>2019</time><p>Création de Cortical Labs à Melbourne<sup><a href="#s6">6</a></sup>.</p></li>
-          <li><time>2022</time><p>DishBrain, environ 800 000 cellules cérébrales, apprend à jouer à Pong<sup><a href="#s7">7</a></sup>.</p></li>
-          <li><time>Avril 2023</time><p>Levée de fonds de 10 millions de dollars<sup><a href="#s8">8</a></sup>.</p></li>
-          <li><time>Mars 2025</time><p>Lancement commercial du CL1 au Mobile World Congress de Barcelone<sup><a href="#s2">2</a></sup>.</p></li>
-          <li><time>Février 2026</time><p>Une vidéo montre environ 200 000 neurones jouant à <span class="kw">Doom</span>, « comme un débutant » selon le chercheur Alon Loeffler<sup><a href="#s9">9</a></sup>.</p></li>
-          <li><time>Mars 2026</time><p>Le fonds Gobi Partners investit ; un pôle de fabrication s'installe en Malaisie<sup><a href="#s10">10</a></sup>. Deux petits data centers biologiques sont en projet, à Melbourne et à Singapour<sup><a href="#s11">11</a></sup>.</p></li>
-          <li><time>Avril 2026</time><p>Environ 120 unités CL1 font tourner un petit data center à Melbourne<sup><a href="#s12">12</a></sup>.</p></li>
-        </ol>
-
-        <h3 id="cl1-usages"><span class="rp" data-n="6">CL1 · Usages</span><br>À quoi ça sert&nbsp;?</h3>
-        <div class="note"><b>À dire (45 s)</b><ul><li>Deux usages : <b>santé</b> (médicaments, maladies du cerveau) et <b>IA sobre en énergie</b>.</li><li>Argument fort : moins de tests sur les animaux.</li></ul></div>
-        <div class="uses">
-          <div class="use"><p><strong>Médicaments et maladies du cerveau.</strong> Cortical Labs présente le CL1 comme une plateforme pour modéliser des maladies comme l'<span class="kw">épilepsie</span> ou <span class="kw">Alzheimer</span><sup><a href="#s3">3</a></sup>. Son directeur scientifique, Brett Kagan, rappelle que la plupart des traitements neurologiques et psychiatriques échouent en essai clinique : tester des molécules sur de vrais neurones humains aiderait à repérer ces échecs plus tôt<sup><a href="#s4">4</a></sup>. Il avance aussi que la méthode réduit les tests sur les animaux<sup><a href="#s12">12</a></sup>.</p></div>
-          <div class="use"><p><strong>Une IA plus sobre.</strong> Le calcul biologique est présenté comme beaucoup moins gourmand en énergie : une baie de 30 unités CL1 consomme entre <span class="kw">850 et 1 000 watts</span><sup><a href="#s7">7</a></sup>. Le cloud permet aussi aux chercheurs d'utiliser des neurones sans posséder de laboratoire<sup><a href="#s4">4</a></sup>.</p></div>
-        </div>
-
-        <div class="box" id="cl1-debat">
-          <span class="rp" data-n="7">CL1 · Débat et avis</span>
-          <div class="note"><b>À dire (1 min)</b><ul><li>Montrer l'esprit critique : <b>performances contestées</b>, <b>le silicium reste plus rapide</b>, <b>question éthique de la conscience</b>.</li><li>Puis lire « Le regard du journaliste ».</li><li>Transition : « Après le cerveau, passons à un autre sens que l'IA ne maîtrisait pas : l'odorat. »</li></ul></div>
-          <h3>Ce qui fait débat</h3>
-          <ul>
-            <li><strong>Des performances contestées.</strong> Pour la démonstration Doom, le chercheur indépendant Sean Cole relève que le logiciel pourrait « contourner » les neurones ; dans son code, le CL1 sert d'interface qui stimule les cellules et renvoie leur activité, sans calculer lui-même<sup><a href="#s9">9</a></sup>.</li>
-            <li><strong>Le silicium garde l'avantage.</strong> Pour les calculs rapides et précis, les ordinateurs classiques restent bien meilleurs. Le chercheur Alysson Muotri (UC San Diego) doute qu'un réseau plat de neurones offre un vrai avantage<sup><a href="#s12">12</a></sup>.</li>
-            <li><strong>Une question éthique inédite.</strong> Des structures plus complexes, comme les organoïdes, pourraient un jour développer une forme de <span class="kw">conscience</span>, ce qui demanderait de nouvelles règles<sup><a href="#s12">12</a></sup>. Pour la chercheuse Silvia Velasco, cette inquiétude n'est pas fondée aujourd'hui, mais elle mérite d'être anticipée<sup><a href="#s4">4</a></sup>.</li>
-          </ul>
-        </div>
-        <p class="view"><b>Le regard du journaliste</b>Le CL1 ne va pas remplacer les cartes graphiques demain. Mais il change la question : et si l'IA de demain était hybride, mi-silicium, mi-vivant ? Pour la santé, l'enjeu est déjà concret. Pour l'éthique, le débat ne fait que commencer.</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="head2">
+        <div><span class="rp" data-n="4">CL1 · Fonctionnement</span><span class="kick">Comment ça marche</span><h3 style="margin:0">Quatre étapes, du laboratoire au code</h3></div>
+        <p>La puce sert de traducteur entre le programme informatique et les neurones : elle envoie des impulsions électriques et lit leurs réponses.</p>
+      </div>
+      <div class="note"><b>À dire (1 min 30)</b><ul><li>Dérouler les 4 étapes : <b>cultiver</b>, <b>maintenir en vie</b>, <b>stimuler</b>, <b>entraîner</b>.</li><li>Image simple : « La puce est le traducteur entre le code et les neurones. »</li><li>Citer l'exemple marquant : <b>Pong en 2022</b>.</li></ul></div>
+      <ol class="steps">
+        <li><strong>Cultiver des neurones</strong><p>Des cellules souches humaines deviennent des neurones, déposés sur une puce en silicium couverte d'électrodes<sup><a href="#s2">2</a></sup>.</p></li>
+        <li><strong>Les garder en vie</strong><p>Un circuit de perfusion nourrit les cellules, filtre les déchets, règle la température et mélange les gaz<sup><a href="#s4">4</a></sup>.</p></li>
+        <li><strong>Leur parler en impulsions</strong><p>La puce stimule les neurones et capte leurs réponses. Le système maison, <span class="kw">biOS</span>, simule un environnement et l'envoie aux cellules<sup><a href="#s5">5</a></sup>.</p></li>
+        <li><strong>Les entraîner</strong><p>En récompensant certains comportements, le réseau apprend une tâche. Le prototype DishBrain a ainsi appris à jouer à <span class="kw">Pong</span> en 2022<sup><a href="#s3">3</a></sup>.</p></li>
+      </ol>
+      <figure class="figs">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neuron_in_tissue_culture.jpg?width=1000" alt="Neurone cortical cultivé en laboratoire, coloré en vert" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Manually_Stretching_Microelectrode_Array.jpg?width=1000" alt="Matrice de microélectrodes tenue à la main" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stretchable_Microelectrode_Array_%28sMEA%29_with_white_glue.jpg?width=1000" alt="Matrice de microélectrodes vue de près" loading="lazy">
+        <figcaption>Un neurone cultivé en laboratoire (Wikimedia Commons), puis deux matrices de microélectrodes, le type de support qui stimule les neurones et enregistre leur activité (photos : Kwayyy, Wikimedia Commons). Illustrations du principe, pas du CL1 lui-même.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="rp" data-n="5">CL1 · Dates clés</span>
+      <div class="note"><b>À dire (45 s)</b><ul><li>Ne pas tout lire : retenir <b>2019</b> (création), <b>2022</b> (Pong), <b>2025</b> (lancement), <b>2026</b> (Doom et data centers).</li></ul></div>
+      <span class="kick">Chronologie</span>
+      <h3>De Pong au data center vivant</h3>
+      <ol class="htl">
+        <li><time>2019</time><p>Création de Cortical Labs à Melbourne<sup><a href="#s6">6</a></sup>.</p></li>
+        <li><time>2022</time><p>DishBrain, environ 800 000 cellules cérébrales, apprend à jouer à Pong<sup><a href="#s7">7</a></sup>.</p></li>
+        <li><time>Avr. 2023</time><p>Levée de fonds de 10 millions de dollars<sup><a href="#s8">8</a></sup>.</p></li>
+        <li><time>Mars 2025</time><p>Lancement commercial du CL1 au Mobile World Congress de Barcelone<sup><a href="#s2">2</a></sup>.</p></li>
+        <li><time>Fév. 2026</time><p>Environ 200 000 neurones jouent à <span class="kw">Doom</span>, « comme un débutant » selon Alon Loeffler<sup><a href="#s9">9</a></sup>.</p></li>
+        <li><time>Mars 2026</time><p>Gobi Partners investit ; pôle de fabrication en Malaisie<sup><a href="#s10">10</a></sup>. Data centers biologiques en projet à Melbourne et Singapour<sup><a href="#s11">11</a></sup>.</p></li>
+        <li><time>Avr. 2026</time><p>Environ 120 unités CL1 font tourner un petit data center à Melbourne<sup><a href="#s12">12</a></sup>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap split rev">
+      <figure class="tall">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Querschnitt_Gehirnmodell_small.jpg?width=1400" alt="Coupe complète d'un organoïde cérébral humain" loading="lazy">
+        <figcaption>Coupe d'un organoïde cérébral humain : neurones en vert, cellules souches neurales en rouge. Photo : IMBA, Wikimedia Commons.</figcaption>
+      </figure>
+      <div>
+        <span class="rp" data-n="6">CL1 · Usages</span>
+        <div class="note"><b>À dire (45 s)</b><ul><li>Deux usages : <b>santé</b> (médicaments, maladies du cerveau) et <b>IA sobre en énergie</b>.</li><li>Argument fort : moins de tests sur les animaux.</li></ul></div>
+        <span class="kick">À quoi ça sert</span>
+        <h3>Soigner le cerveau, et calculer autrement</h3>
+        <div class="uses">
+          <div class="use"><h4>Médicaments et maladies du cerveau</h4><p>Cortical Labs présente le CL1 comme une plateforme pour modéliser des maladies comme l'<span class="kw">épilepsie</span> ou <span class="kw">Alzheimer</span><sup><a href="#s3">3</a></sup>. Brett Kagan, son directeur scientifique, rappelle que la plupart des traitements neurologiques et psychiatriques échouent en essai clinique : tester des molécules sur de vrais neurones humains aiderait à repérer ces échecs plus tôt<sup><a href="#s4">4</a></sup>.</p></div>
+          <div class="use"><h4>Moins de tests sur les animaux</h4><p>Selon Brett Kagan, cette approche réduit le recours aux tests sur les animaux<sup><a href="#s12">12</a></sup>.</p></div>
+          <div class="use"><h4>Une IA plus sobre</h4><p>Le calcul biologique est présenté comme beaucoup moins gourmand en énergie : une baie de 30 unités CL1 consomme entre <span class="kw">850 et 1 000 watts</span><sup><a href="#s7">7</a></sup>. Le cloud permet aussi d'utiliser des neurones sans posséder de laboratoire<sup><a href="#s4">4</a></sup>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="rp" data-n="7">CL1 · Débat et avis</span>
+      <div class="note"><b>À dire (1 min)</b><ul><li>Montrer l'esprit critique : <b>performances contestées</b>, <b>le silicium reste plus rapide</b>, <b>question éthique de la conscience</b>.</li><li>Puis lire « Le regard du journaliste ». Transition : « Après le cerveau, passons à l'odorat. »</li></ul></div>
+      <span class="kick">Ce qui fait débat</span>
+      <h3>Trois limites à garder en tête</h3>
+      <div class="debate">
+        <div><b>Des performances contestées</b><p>Pour la démonstration Doom, le chercheur indépendant Sean Cole relève que le logiciel pourrait « contourner » les neurones ; dans son code, le CL1 sert d'interface qui stimule les cellules et renvoie leur activité, sans calculer lui-même<sup><a href="#s9">9</a></sup>.</p></div>
+        <div><b>Le silicium garde l'avantage</b><p>Pour les calculs rapides et précis, les ordinateurs classiques restent bien meilleurs. Le chercheur Alysson Muotri (UC San Diego) doute qu'un réseau plat de neurones offre un vrai avantage<sup><a href="#s12">12</a></sup>.</p></div>
+        <div><b>Une question éthique inédite</b><p>Des structures plus complexes, comme les organoïdes, pourraient un jour développer une forme de <span class="kw">conscience</span>, ce qui demanderait de nouvelles règles<sup><a href="#s12">12</a></sup>. Pour Silvia Velasco, l'inquiétude n'est pas fondée aujourd'hui, mais mérite d'être anticipée<sup><a href="#s4">4</a></sup>.</p></div>
+      </div>
+      <p class="view"><span><b>Le regard du journaliste</b>Le CL1 ne va pas remplacer les cartes graphiques demain. Mais il change la question : et si l'IA de demain était hybride, mi-silicium, mi-vivant ? Pour la santé, l'enjeu est déjà concret. Pour l'éthique, le débat ne fait que commencer.</span></p>
+    </div>
+  </section>
 </article>
 
 <article class="art" id="osmo">
-  <div class="wrap">
-    <div class="ahead">
+  <header class="cover light">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=2400" alt="Orgue à parfums de la maison Fragonard à Grasse" loading="lazy">
+    <div class="wrap">
       <span class="rp" data-n="8">Osmo · Présentation</span>
       <span class="kick">TNI n°2 · Olfaction numérique</span>
       <h2>Osmo, l'IA qui a appris à sentir</h2>
       <p class="chapo">Les ordinateurs savent voir et entendre depuis des décennies. L'odorat, lui, restait hors de portée. La start-up américaine Osmo veut le numériser : analyser une odeur, la transformer en données, puis la recréer à distance.</p>
     </div>
-    <figure class="cover">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Perfume_Organ_%28181037189%29.jpeg?width=2000" alt="Orgue à parfums de la maison Fragonard à Grasse" loading="lazy">
-      <figcaption>Un « orgue à parfums » à Grasse, chez Fragonard : le poste de travail traditionnel des parfumeurs, qui assemblent à la main des centaines d'essences. C'est ce savoir-faire qu'Osmo veut assister par l'IA. Photo : Tristan Mimet, via Wikimedia Commons.</figcaption>
-    </figure>
-    <div class="body">
-      <nav class="rail" aria-label="Dans cet article">
-        <p>Dans cet article</p>
-        <a href="#osmo-quoi">L'essentiel</a>
-        <a href="#osmo-comment">Comment ça marche</a>
-        <a href="#osmo-dates">Les dates clés</a>
-        <a href="#osmo-usages">À quoi ça sert</a>
-        <a href="#osmo-debat">Ce qui fait débat</a>
-      </nav>
-      <div class="col">
+  </header>
+  <div class="wrap cap">Un « orgue à parfums » à Grasse, chez Fragonard : le poste de travail traditionnel des parfumeurs, qui assemblent à la main des centaines d'essences. Photo : Tristan Mimet, via Wikimedia Commons.</div>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="prose">
         <div class="note"><b>À dire (1 min)</b><ul><li>Mots clés : <b>Osmo</b>, <b>olfaction numérique</b>, <b>issue de Google</b>, <b>Principal Odor Map</b>, <b>revue Science</b>.</li><li>Comparaison parlante : « Osmo veut faire pour les odeurs ce que le RVB a fait pour les couleurs. »</li></ul></div>
-        <h3 id="osmo-quoi">L'essentiel</h3>
+        <span class="kick">L'essentiel</span>
+        <h3>Donner un odorat aux ordinateurs</h3>
         <p><span class="kw">Osmo</span> est née en janvier 2023, issue de travaux de recherche en apprentissage automatique menés chez <span class="kw">Google</span><sup><a href="#s13">13</a></sup>. Son PDG, Alex Wiltschko, s'est fixé une mission : donner aux ordinateurs le sens de l'odorat<sup><a href="#s14">14</a></sup>.</p>
-        <p>Le point de départ est un article publié dans la revue <em>Science</em> en août 2023, avec le Monell Chemical Senses Center, l'Université de Reading et l'Université d'État de l'Arizona<sup><a href="#s15">15</a></sup>. L'équipe y présente la <span class="kw">Principal Odor Map</span>, une carte des odeurs construite avec des réseaux de neurones en graphes. Le modèle a été entraîné sur environ 5 000 molécules issues de bases de parfumerie, et il a la plupart du temps décrit leur odeur mieux que le panéliste humain moyen<sup><a href="#s16">16</a></sup>.</p>
+        <p>Le point de départ est un article publié dans la revue <em>Science</em> en août 2023, avec le Monell Chemical Senses Center, l'Université de Reading et l'Université d'État de l'Arizona<sup><a href="#s15">15</a></sup>. L'équipe y présente la <span class="kw">Principal Odor Map</span>, une carte des odeurs construite avec des réseaux de neurones en graphes. Entraîné sur environ 5 000 molécules issues de bases de parfumerie, le modèle a la plupart du temps décrit leur odeur mieux que le panéliste humain moyen<sup><a href="#s16">16</a></sup>.</p>
+      </div>
+      <div class="side">
         <div class="stats">
           <div class="stat"><b>130 M$</b><span>levés au total, dont 70 M$ en 2026</span></div>
           <div class="stat"><b>10 M+</b><span>annotations d'odeurs faites par des humains</span></div>
           <div class="stat"><b>800 M</b><span>« jetons olfactifs » dans sa base</span></div>
           <div class="stat"><b>8</b><span>molécules plus répulsives que le DEET</span></div>
         </div>
-
-        <h3 id="osmo-comment"><span class="rp" data-n="9">Osmo · Fonctionnement</span><br>Comment ça marche&nbsp;?</h3>
-        <div class="note"><b>À dire (1 min 30)</b><ul><li>Trois verbes : <b>lire</b> l'odeur, la <b>cartographier</b>, la <b>réécrire</b>.</li><li>Expression à retenir : <b>« téléportation d'odeur »</b>.</li><li>Préciser que des humains entraînent l'IA (les « nez »).</li></ul></div>
-        <ol class="steps">
-          <li><strong>Lire l'odeur</strong><p>Un chromatographe couplé à un spectromètre de masse (<span class="kw">GC-MS</span>) décompose une odeur en ses molécules<sup><a href="#s17">17</a></sup>.</p></li>
-          <li><strong>La placer sur la carte</strong><p>L'IA situe ce profil sur la Principal Odor Map, qu'Osmo compare au codage <span class="kw">RVB</span> des couleurs, mais pour l'odorat<sup><a href="#s14">14</a></sup>.</p></li>
-          <li><strong>La réécrire</strong><p>Le modèle envoie la formule à un robot qui mélange les ingrédients et recrée l'odeur ailleurs : c'est la <span class="kw">« téléportation d'odeur »</span><sup><a href="#s17">17</a></sup>.</p></li>
-          <li><strong>Apprendre en continu</strong><p>Une trentaine de « nez » entraînés et environ 70 annotateurs décrivent les odeurs avec un vocabulaire standard, croisé avec les analyses chimiques<sup><a href="#s18">18</a></sup>.</p></li>
-        </ol>
-        <figure class="pair">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GCMS_open.jpg?width=1000" alt="Chromatographe en phase gazeuse couplé à un spectromètre de masse, porte ouverte" loading="lazy">
-          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard_perfume_lab.JPG?width=1000" alt="Laboratoire de parfumerie Fragonard à Èze" loading="lazy">
-          <figcaption>À gauche, un GC-MS, l'appareil qui « lit » la composition chimique d'une odeur (photo : Polimerek, licence GFDL, Wikimedia Commons). À droite, le laboratoire de parfumerie Fragonard à Èze (photo : BrokenSphere, Wikimedia Commons). Illustrations du principe, pas du matériel d'Osmo.</figcaption>
+        <figure style="margin:0">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oita_Fragrance_Museum%2C_Perfumery_Organ.jpg?width=1200" alt="Orgue de parfumeur au musée du parfum d'Oita, au Japon" loading="lazy">
+          <figcaption>Un orgue de parfumeur exposé au musée du parfum d'Oita, au Japon. Photo : Wikimedia Commons.</figcaption>
         </figure>
-
-        <h3 id="osmo-dates"><span class="rp" data-n="10">Osmo · Dates clés</span><br>Les dates clés</h3>
-        <div class="note"><b>À dire (45 s)</b><ul><li>Retenir <b>2023</b> (création et article dans Science), <b>2026</b> (70 M$ levés, « niveau humain » annoncé).</li></ul></div>
-        <ol class="tl">
-          <li><time>Janvier 2023</time><p>Création d'Osmo par d'anciens chercheurs de Google<sup><a href="#s13">13</a></sup>.</p></li>
-          <li><time>Août 2023</time><p>Publication de la Principal Odor Map dans <em>Science</em><sup><a href="#s15">15</a></sup>.</p></li>
-          <li><time>Mars 2025</time><p>La presse spécialisée relaie le processus de « téléportation d'odeur » entièrement numérisé<sup><a href="#s19">19</a></sup>.</p></li>
-          <li><time>Janvier 2026</time><p>Osmo affirme avoir publié en 2025 plus de brevets d'ingrédients de parfum que tous les grands acteurs du secteur réunis<sup><a href="#s20">20</a></sup>.</p></li>
-          <li><time>Février 2026</time><p>Levée de fonds de série B de 70 millions de dollars<sup><a href="#s21">21</a></sup>.</p></li>
-          <li><time>Novembre 2026</time><p>Osmo revendique une <span class="kw">« intelligence olfactive de niveau humain »</span> : son modèle serait aussi bon qu'une personne moyenne pour distinguer les odeurs, et qu'un parfumeur junior pour en créer<sup><a href="#s18">18</a></sup>.</p></li>
-        </ol>
-
-        <h3 id="osmo-usages"><span class="rp" data-n="11">Osmo · Usages</span><br>À quoi ça sert&nbsp;?</h3>
-        <div class="note"><b>À dire (45 s)</b><ul><li>Aujourd'hui : <b>parfumerie</b> (P&amp;G). Usages surprenants : <b>baskets contrefaites</b>, <b>anti-moustiques</b>. Demain : <b>diagnostic médical</b>.</li></ul></div>
-        <div class="uses">
-          <div class="use"><p><strong>La parfumerie, d'abord.</strong> Osmo crée déjà des parfums pour des marques grand public, dont <span class="kw">Procter &amp; Gamble</span><sup><a href="#s18">18</a></sup>. Son IA trie des milliards de molécules virtuelles pour prédire leur odeur, leur intensité et leur sécurité avant toute fabrication<sup><a href="#s20">20</a></sup>. L'entreprise ouvre en 2026 un site de production d'environ 5 600 m² à Elizabeth, dans le New Jersey<sup><a href="#s22">22</a></sup>.</p></div>
-          <div class="use"><p><strong>Des usages inattendus.</strong> Avec la plateforme StockX, Osmo repère les <span class="kw">baskets contrefaites</span> en comparant la chimie des matériaux. Grâce à une subvention de la Fondation Gates, elle a identifié huit substances qui repoussent mieux que le DEET les insectes porteurs de maladies<sup><a href="#s18">18</a></sup>.</p></div>
-          <div class="use"><p><strong>Demain, la santé ?</strong> Le <span class="kw">diagnostic médical</span> par l'odeur est vu comme le plus grand enjeu, aux côtés de la détection de menaces dans les aéroports ou d'aliments avariés<sup><a href="#s18">18</a></sup>. Le marché des technologies d'odeur numérique est estimé à 1,2 milliard de dollars en 2024, avec 2 milliards attendus en 2029<sup><a href="#s19">19</a></sup>.</p></div>
-        </div>
-
-        <div class="box" id="osmo-debat">
-          <span class="rp" data-n="12">Osmo · Débat et avis</span>
-          <div class="note"><b>À dire (1 min)</b><ul><li>Esprit critique : <b>annonces peu prouvées</b>, <b>résultat non vérifié</b>, <b>le contexte change la perception d'une odeur</b>.</li><li>Puis lire « Le regard du journaliste ». Transition : « Mettons maintenant les deux TNI face à face. »</li></ul></div>
-          <h3>Ce qui fait débat</h3>
-          <ul>
-            <li><strong>Des annonces peu documentées.</strong> Le spécialiste de l'odorat Avery Gilbert estime que certaines affirmations marketing ne sont pas prouvées, et que les brevets d'Osmo reposent surtout sur des panels humains. Alex Wiltschko répond que le modèle apprend de la perception humaine, comme un modèle de langage apprend du texte<sup><a href="#s18">18</a></sup>.</li>
-            <li><strong>Un résultat non vérifié.</strong> Osmo dit avoir battu les parfumeurs d'un grand groupe de biens de consommation, mais aucune source indépendante ne l'a confirmé<sup><a href="#s18">18</a></sup>.</li>
-            <li><strong>Le contexte compte.</strong> Pour le chercheur Michael Schmuker, une même molécule évoque des choses différentes selon la situation, ce que le modèle capte mal. Les capteurs doivent aussi progresser avant tout usage médical<sup><a href="#s18">18</a></sup>.</li>
-          </ul>
-        </div>
-        <p class="view"><b>Le regard du journaliste</b>Après l'image et le son, l'odeur devient une donnée. Osmo a déjà un vrai business dans le parfum. Reste à prouver, études indépendantes à l'appui, que son « nez artificiel » tiendra ses promesses dans la santé.</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="head2">
+        <div><span class="rp" data-n="9">Osmo · Fonctionnement</span><span class="kick">Comment ça marche</span><h3 style="margin:0">Lire, cartographier, réécrire une odeur</h3></div>
+        <p>Osmo compare sa carte des odeurs au codage RVB des couleurs : une façon de décrire n'importe quelle odeur avec des coordonnées<sup><a href="#s14">14</a></sup>.</p>
+      </div>
+      <div class="note"><b>À dire (1 min 30)</b><ul><li>Trois verbes : <b>lire</b> l'odeur, la <b>cartographier</b>, la <b>réécrire</b>.</li><li>Expression à retenir : <b>« téléportation d'odeur »</b>.</li><li>Préciser que des humains entraînent l'IA (les « nez »).</li></ul></div>
+      <ol class="steps">
+        <li><strong>Lire l'odeur</strong><p>Un chromatographe couplé à un spectromètre de masse (<span class="kw">GC-MS</span>) décompose une odeur en ses molécules<sup><a href="#s17">17</a></sup>.</p></li>
+        <li><strong>La placer sur la carte</strong><p>L'IA situe ce profil sur la Principal Odor Map, qui rapproche les molécules dont l'odeur se ressemble<sup><a href="#s14">14</a></sup>.</p></li>
+        <li><strong>La réécrire</strong><p>Le modèle envoie la formule à un robot qui mélange les ingrédients et recrée l'odeur ailleurs : la <span class="kw">« téléportation d'odeur »</span><sup><a href="#s17">17</a></sup>.</p></li>
+        <li><strong>Apprendre en continu</strong><p>Une trentaine de « nez » entraînés et environ 70 annotateurs décrivent les odeurs avec un vocabulaire standard, croisé avec les analyses chimiques<sup><a href="#s18">18</a></sup>.</p></li>
+      </ol>
+      <figure class="figs">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GCMS_open.jpg?width=1000" alt="GC-MS, porte ouverte" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard_perfume_lab.JPG?width=1000" alt="Laboratoire de parfumerie Fragonard à Èze" loading="lazy">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard_perfume_lab%2C_Eze_1.JPG?width=1000" alt="Autre vue du laboratoire de parfumerie Fragonard à Èze" loading="lazy">
+        <figcaption>Un GC-MS, l'appareil qui « lit » la composition chimique d'une odeur (photo : Polimerek, licence GFDL, Wikimedia Commons), puis le laboratoire de parfumerie Fragonard à Èze (photos : BrokenSphere, Wikimedia Commons). Illustrations du principe, pas du matériel d'Osmo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="rp" data-n="10">Osmo · Dates clés</span>
+      <div class="note"><b>À dire (45 s)</b><ul><li>Retenir <b>2023</b> (création et article dans Science), <b>2026</b> (70 M$ levés, « niveau humain » annoncé).</li></ul></div>
+      <span class="kick">Chronologie</span>
+      <h3>De Google au « nez artificiel »</h3>
+      <ol class="htl">
+        <li><time>Janv. 2023</time><p>Création d'Osmo par d'anciens chercheurs de Google<sup><a href="#s13">13</a></sup>.</p></li>
+        <li><time>Août 2023</time><p>Publication de la Principal Odor Map dans <em>Science</em><sup><a href="#s15">15</a></sup>.</p></li>
+        <li><time>Mars 2025</time><p>La presse relaie la « téléportation d'odeur » entièrement numérisée<sup><a href="#s19">19</a></sup>.</p></li>
+        <li><time>Janv. 2026</time><p>Osmo affirme avoir publié en 2025 plus de brevets d'ingrédients que tous les grands acteurs réunis<sup><a href="#s20">20</a></sup>.</p></li>
+        <li><time>Fév. 2026</time><p>Levée de fonds de série B de 70 millions de dollars<sup><a href="#s21">21</a></sup>.</p></li>
+        <li><time>Nov. 2026</time><p>Osmo revendique une <span class="kw">« intelligence olfactive de niveau humain »</span><sup><a href="#s18">18</a></sup>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap split rev">
+      <figure class="tall">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/GCMS_closed.jpg?width=1400" alt="GC-MS fermé dans un laboratoire" loading="lazy">
+        <figcaption>Un GC-MS dans un laboratoire de recherche. Photo : Polimerek, licence GFDL, Wikimedia Commons.</figcaption>
+      </figure>
+      <div>
+        <span class="rp" data-n="11">Osmo · Usages</span>
+        <div class="note"><b>À dire (45 s)</b><ul><li>Aujourd'hui : <b>parfumerie</b> (P&amp;G). Usages surprenants : <b>baskets contrefaites</b>, <b>anti-moustiques</b>. Demain : <b>diagnostic médical</b>.</li></ul></div>
+        <span class="kick">À quoi ça sert</span>
+        <h3>Du parfum à la santé</h3>
+        <div class="uses">
+          <div class="use"><h4>La parfumerie, d'abord</h4><p>Osmo crée déjà des parfums pour des marques grand public, dont <span class="kw">Procter &amp; Gamble</span><sup><a href="#s18">18</a></sup>. Son IA trie des milliards de molécules virtuelles pour prédire leur odeur, leur intensité et leur sécurité avant toute fabrication<sup><a href="#s20">20</a></sup>. Un site de production d'environ 5 600 m² ouvre en 2026 à Elizabeth, dans le New Jersey<sup><a href="#s22">22</a></sup>.</p></div>
+          <div class="use"><h4>Des usages inattendus</h4><p>Avec StockX, Osmo repère les <span class="kw">baskets contrefaites</span> en comparant la chimie des matériaux. Avec la Fondation Gates, elle a identifié huit substances qui repoussent mieux que le DEET les insectes porteurs de maladies<sup><a href="#s18">18</a></sup>.</p></div>
+          <div class="use"><h4>Demain, la santé ?</h4><p>Le <span class="kw">diagnostic médical</span> par l'odeur est vu comme le plus grand enjeu, avec la détection de menaces dans les aéroports ou d'aliments avariés<sup><a href="#s18">18</a></sup>. Le marché des technologies d'odeur numérique est estimé à 1,2 milliard de dollars en 2024, et 2 milliards attendus en 2029<sup><a href="#s19">19</a></sup>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <span class="rp" data-n="12">Osmo · Débat et avis</span>
+      <div class="note"><b>À dire (1 min)</b><ul><li>Esprit critique : <b>annonces peu prouvées</b>, <b>résultat non vérifié</b>, <b>le contexte change la perception d'une odeur</b>.</li><li>Puis lire « Le regard du journaliste ». Transition : « Mettons maintenant les deux TNI face à face. »</li></ul></div>
+      <span class="kick">Ce qui fait débat</span>
+      <h3>Des promesses encore à prouver</h3>
+      <div class="debate">
+        <div><b>Des annonces peu documentées</b><p>Le spécialiste de l'odorat Avery Gilbert estime que certaines affirmations ne sont pas prouvées, et que les brevets d'Osmo reposent surtout sur des panels humains. Alex Wiltschko répond que le modèle apprend de la perception humaine, comme un modèle de langage apprend du texte<sup><a href="#s18">18</a></sup>.</p></div>
+        <div><b>Un résultat non vérifié</b><p>Osmo dit avoir battu les parfumeurs d'un grand groupe de biens de consommation, mais aucune source indépendante ne l'a confirmé<sup><a href="#s18">18</a></sup>.</p></div>
+        <div><b>Le contexte compte</b><p>Pour Michael Schmuker, une même molécule évoque des choses différentes selon la situation, ce que le modèle capte mal. Les capteurs doivent aussi progresser avant tout usage médical<sup><a href="#s18">18</a></sup>.</p></div>
+      </div>
+      <p class="view"><span><b>Le regard du journaliste</b>Après l'image et le son, l'odeur devient une donnée. Osmo a déjà un vrai business dans le parfum. Reste à prouver, études indépendantes à l'appui, que son « nez artificiel » tiendra ses promesses dans la santé.</span></p>
+    </div>
+  </section>
 </article>
 
 <style>
-.band{padding:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--rule)}
-.band h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:26px}
-.tbl{border-top:3px solid var(--ink);max-width:1000px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.band{padding:clamp(56px,7vw,110px) 0;border-bottom:1px solid var(--rule)}
+.band h2{font-size:clamp(32px,3.8vw,56px);margin-bottom:28px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:28px}
+.vsc{position:relative;min-height:260px;border-radius:16px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:#1b2328;text-decoration:none}
+.vsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.1) 70%)}
+.vsc div{position:relative;z-index:1;padding:24px 28px}
+.vsc small{display:inline-block;font-size:12px;font-weight:700;padding:4px 9px;border-radius:3px;background:var(--red)}
+.vsc.o small{background:var(--slate)}
+.vsc strong{display:block;font:700 clamp(24px,2.4vw,36px)/1.1 var(--serif);margin-top:8px}
+.tbl{border-top:3px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:17px;table-layout:fixed}
+th,td{text-align:left;padding:18px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
 thead th{font-size:14px;color:var(--muted);font-weight:600}
 thead th:nth-child(2){color:var(--red)}thead th:nth-child(3){color:var(--slate)}
-tbody th{font-weight:600;width:20%}
+tbody th{font-weight:600;width:22%}
 tbody tr:hover{background:var(--paper)}
-@media(max-width:640px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0;width:auto}.stack tbody th{font-size:17px;padding-bottom:6px}.stack td::before{content:attr(data-l) " : ";font-weight:600}.stack td:nth-child(2)::before{color:var(--red)}.stack td:nth-child(3)::before{color:var(--slate)}}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vsc{min-height:190px}table{font-size:15px;table-layout:auto}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}.stack th,.stack td{border:0;padding:3px 0;width:auto}.stack tbody th{font-size:17px;padding-bottom:6px}.stack td::before{content:attr(data-l) " : ";font-weight:600}.stack td:nth-child(2)::before{color:var(--red)}.stack td:nth-child(3)::before{color:var(--slate)}}
 .concl{background:var(--ink);color:#fff;border-bottom:0}
-.concl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.concl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,96px);align-items:center}
 .concl .kick{color:#ff6b61}
-.concl h2{color:#fff}
-.concl p{font:400 clamp(18px,1.7vw,20px)/1.6 var(--serif);color:#dfe3e7;margin:0 0 1em}
+.concl h2{color:#fff;font-size:clamp(34px,4.4vw,64px);margin:0 0 24px}
+.concl p{font:400 clamp(18px,1.6vw,22px)/1.6 var(--serif);color:#dfe3e7}
 .concl .kw{background:none;color:#fff;border-bottom:2px solid var(--red)}
 .concl .rp{color:#8c949c}.concl .rp::before{border-color:#4a5056;color:#9aa1a8}
-body.pres .concl .note{background:#2a1f1e;color:#f3d6d3;border-color:#7a3a35}
-@media(max-width:900px){.concl .wrap{grid-template-columns:1fr}}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo2 div{border:1px solid #33393f;border-radius:12px;padding:18px}
+.duo2 div:first-child{border-top:3px solid var(--red)}.duo2 div:last-child{border-top:3px solid #5fa3c4}
+.duo2 b{display:block;font:700 26px var(--serif);color:#fff}
+.duo2 span{font-size:15px;color:#b9c0c7}
+@media(max-width:960px){.concl .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.duo2{grid-template-columns:1fr}}
 </style>
-<section class="band" id="comparatif" data-step>
+<section class="band" id="comparatif">
   <div class="wrap">
     <span class="rp" data-n="13">Comparatif</span>
     <div class="note"><b>À dire (1 min)</b><ul><li>Point commun : les deux font sortir l'IA de l'écran pour la relier au <b>vivant</b> et aux <b>sens</b>.</li><li>Différence : le CL1 change la <b>machine</b>, Osmo change ce que la machine <b>perçoit</b>.</li></ul></div>
     <span class="kick">En un coup d'œil</span>
     <h2>Deux TNI face à face</h2>
+    <div class="vs">
+      <a class="vsc" href="#cl1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Neuron_in_tissue_culture.jpg?width=1200" alt="Neurone en culture" loading="lazy"><div><small>CL1 · Cortical Labs</small><strong>Changer la machine</strong></div></a>
+      <a class="vsc o" href="#osmo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fragonard_perfume_lab.JPG?width=1200" alt="Laboratoire de parfumerie" loading="lazy"><div><small>Osmo</small><strong>Changer ce que la machine perçoit</strong></div></a>
+    </div>
     <div class="tbl">
       <table class="stack">
         <thead><tr><th>Critère</th><th>CL1 · Cortical Labs</th><th>Osmo</th></tr></thead>
@@ -415,12 +494,13 @@ body.pres .concl .note{background:#2a1f1e;color:#f3d6d3;border-color:#7a3a35}
   </div>
 </section>
 
-<section class="band concl" id="conclusion" data-step>
+<section class="band concl" id="conclusion">
   <div class="wrap">
     <div>
       <span class="rp" data-n="14">Conclusion</span>
       <span class="kick">Conclusion</span>
       <h2>L'IA ne se limite plus aux écrans</h2>
+      <div class="duo2"><div><b>Hybride</b><span>mi-silicium, mi-vivant</span></div><div><b>Sensorielle</b><span>elle sent et recrée les odeurs</span></div></div>
     </div>
     <div>
       <div class="note"><b>À dire (45 s)</b><ul><li>Résumer en une phrase : <b>l'IA devient hybride et sensorielle</b>.</li><li>Ouverture : « Demain, faudra-t-il des règles pour des ordinateurs vivants ? Et qui contrôlera les données de nos odeurs ? »</li><li>Remercier, montrer le QR code, puis proposer les questions.</li></ul></div>
@@ -431,18 +511,18 @@ body.pres .concl .note{background:#2a1f1e;color:#f3d6d3;border-color:#7a3a35}
 </section>
 
 <style>
-.src{columns:2 360px;column-gap:48px;padding:0;margin:0;list-style:none;counter-reset:n}
+.src{columns:3 340px;column-gap:48px;padding:0;margin:0;list-style:none;counter-reset:n}
 .src li{break-inside:avoid;counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);font-size:15px;line-height:1.45;margin-bottom:14px}
 .src li::before{content:counter(n);font-weight:700;color:var(--red)}
 .src li:target{background:#fff4f3;border-radius:4px}
 .src a{overflow-wrap:anywhere}
 .src span{color:var(--muted)}
 .credits{margin-top:36px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
-.credits h3{font-size:19px;color:var(--ink);margin-bottom:10px}
-.credits ul{padding-left:18px;margin:0 0 10px;columns:2 320px;column-gap:40px}
+.credits h3{font-size:20px;color:var(--ink);margin-bottom:10px}
+.credits ul{padding-left:18px;margin:0 0 10px;columns:3 300px;column-gap:40px}
 .credits li{break-inside:avoid;margin-bottom:6px}
 </style>
-<section class="band" id="sources" data-step>
+<section class="band" id="sources">
   <div class="wrap">
     <span class="rp" data-n="15">Sources et questions</span>
     <div class="note"><b>À dire (15 s)</b><ul><li>« Toutes les informations sont vérifiables : 22 sources sont listées ici. »</li><li>« Avez-vous des questions ? »</li></ul></div>
@@ -476,9 +556,12 @@ body.pres .concl .note{background:#2a1f1e;color:#f3d6d3;border-color:#7a3a35}
       <h3>Crédits photos</h3>
       <ul>
         <li>Organoïde cérébral : NASA (jsc2024e006094), domaine public, via <a href="https://commons.wikimedia.org/wiki/File:Jsc2024e006094.jpg">Wikimedia Commons</a>.</li>
+        <li>Coupe d'organoïde : IMBA, <a href="https://commons.wikimedia.org/wiki/File:Querschnitt_Gehirnmodell_small.jpg">Wikimedia Commons</a>.</li>
         <li>Neurone en culture : <a href="https://commons.wikimedia.org/wiki/File:Neuron_in_tissue_culture.jpg">Wikimedia Commons</a>.</li>
-        <li>Matrice de microélectrodes : Kwayyy, <a href="https://commons.wikimedia.org/wiki/File:Manually_Stretching_Microelectrode_Array.jpg">Wikimedia Commons</a>.</li>
+        <li>Neurones MAP2-tau : GerryShaw, <a href="https://commons.wikimedia.org/wiki/File:MAP2-tau_in_neurons.jpg">Wikimedia Commons</a>.</li>
+        <li>Matrices de microélectrodes : Kwayyy, <a href="https://commons.wikimedia.org/wiki/File:Manually_Stretching_Microelectrode_Array.jpg">Wikimedia Commons</a>.</li>
         <li>Orgue à parfums, Grasse : Tristan Mimet, <a href="https://commons.wikimedia.org/wiki/File:Perfume_Organ_(181037189).jpeg">Wikimedia Commons</a>.</li>
+        <li>Orgue de parfumeur, Oita : <a href="https://commons.wikimedia.org/wiki/File:Oita_Fragrance_Museum,_Perfumery_Organ.jpg">Wikimedia Commons</a>.</li>
         <li>GC-MS : Polimerek, licence GFDL, <a href="https://commons.wikimedia.org/wiki/File:GCMS_open.jpg">Wikimedia Commons</a>.</li>
         <li>Laboratoire Fragonard, Èze : BrokenSphere, <a href="https://commons.wikimedia.org/wiki/File:Fragonard_perfume_lab.JPG">Wikimedia Commons</a>.</li>
       </ul>
@@ -488,15 +571,15 @@ body.pres .concl .note{background:#2a1f1e;color:#f3d6d3;border-color:#7a3a35}
 </section>
 
 <style>
-.share{padding:clamp(48px,7vw,96px) 0;background:var(--paper)}
-.qcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:clamp(22px,4vw,44px);box-shadow:0 24px 60px -36px rgba(18,18,18,.35)}
-.qr{width:clamp(180px,22vw,260px);aspect-ratio:1;height:auto;padding:10px;border:1px solid var(--rule);border-radius:12px;background:#fff;image-rendering:pixelated}
-.qcard h2{font-size:clamp(28px,3.4vw,42px)}
-.qcard p{color:#3b4046;margin:12px 0 18px;max-width:46ch}
+.share{padding:clamp(56px,7vw,110px) 0;background:var(--paper)}
+.qcard{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:clamp(24px,5vw,96px);align-items:center;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:clamp(24px,4vw,64px);box-shadow:0 30px 70px -40px rgba(18,18,18,.35)}
+.qr{width:clamp(190px,20vw,300px);aspect-ratio:1;height:auto;padding:12px;border:1px solid var(--rule);border-radius:14px;background:#fff;image-rendering:pixelated}
+.qcard h2{font-size:clamp(30px,3.6vw,54px)}
+.qcard p{color:#3b4046;margin:14px 0 20px;max-width:40em;font-size:18px}
 .url{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
-.url code{font:600 clamp(15px,1.6vw,18px) var(--sans);background:var(--pale);padding:10px 14px;border-radius:8px;color:var(--ink);overflow-wrap:anywhere}
-.copy{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:600 14px var(--sans);cursor:pointer}
-@media(max-width:700px){.qcard{grid-template-columns:1fr;justify-items:center;text-align:center}.qcard p{margin-inline:auto}.url{justify-content:center}.qr{width:min(64vw,240px)}}
+.url code{font:600 clamp(15px,1.5vw,19px) var(--sans);background:var(--pale);padding:11px 16px;border-radius:8px;color:var(--ink);overflow-wrap:anywhere}
+.copy{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:#fff;font:600 14px var(--sans);cursor:pointer}
+@media(max-width:760px){.qcard{grid-template-columns:1fr;justify-items:center;text-align:center}.qcard .qr{order:-1;width:min(64vw,240px)}.qcard p{margin-inline:auto}.url{justify-content:center}}
 .foot{border-top:1px solid var(--rule);padding:24px 0 76px;font-size:14px;color:var(--muted)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .pbtn{position:fixed;left:14px;bottom:14px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#fff;color:#9aa1a9;font:700 13px var(--sans);cursor:pointer;opacity:.55;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
@@ -511,13 +594,13 @@ body.pres .pnav{display:flex}
 <section class="share" id="partager">
   <div class="wrap">
     <div class="qcard">
-      <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhAAAAIQCAIAAABfYsDeAAAK/ElEQVR4Xu3dQY7cyBVFUcvQDrT/JfYa0vDM8EB9H6TfIFXnjFmBz8gCLjiJ+Pb5fP4FAH/n33/3AAD8l2AAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAyff01C/48ePHL/w1/++vv/6aNmXd/3X9a+v8T7Pup/flV6z/bytfGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJOf3Yayuz3N/mqfdf7DOs/5eb19/tb7vtevf69o6/9s97f/HFwYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMnj7sNYPe28+Ked1389z7r/6zzX6z/Nuj+rdT/f7mnve/37XvOFAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFA8vr7MPi59T6A9bz+9fnV9frr/qzW+dd51vXX59d5+LP5wgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIHEfxh/u+v6Dp61/7e3vu95vsb4vfzZfGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJK+/D8N5/e9y/Xtd3/ewrv926/te/76rp83zdr4wAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIHncfxnr+Pj+37ud6f4D1f+/+r562/9fW9+X38oUBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUByfh/Ger8C/JPW/8/r+xiu11+t+7O6Xp/fyxcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ+X0Y6/n+6/n46/qrp82zWue/tv5e6/zX66+u5189bX++2jzr+67W/7eVLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJJvn88nPUiznne/nl+/rn9tnf/aV9ufp73v2739//l6fl8YACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAk39NT/6Dr8/3X8+Kv51nXf/v8q/V9V9frX/++q/V9nzb/Os+163nW3+uaLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJJvn88nPfinePv59ev863n6T1t/tb7vtev9vLbO/3b+f37OFwYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMn5fRjX5+mv59dfz3Ntfd/V9f5cz7962vuu86z7eb3+2637s1p/r6fxhQFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQHJ+H8bTrOfdP+38evP/Xtf7+bT1V9f//9f7c22d/9r17+ULA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOA5Ht66sGuz6Nf11/Po3/a+qv1fdfn1/1ZPW2e1dPmX3+vp82/zvPV+MIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACA5vw/j+nz8t59fv86/7ufbrfuzWvdznWdd/2nePv+16/+Hdf1rvjAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEjO78O4tp7Xf32+/DrP6nr+p1n383p/1nm+muv9v7b+vm9/35UvDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAkvP7MNbz4tfz6K9dz3O9P9frfzXX+7n+v63zrM+/3fq+6/6vz7+dLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJLz+zDW8+LX8+tX6zyrdf7reb6a6/28Xv9p1vd92v//0+Zf9+dpfGEAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJCc34dxff77et7901zvz+p6nvX3WudZ11+t86yu57+2zr/u57o+v5cvDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAkvP7MFZf7bz79X3X+wNWb5/nadb9XK3rX///rNb5rz1tnqfxhQFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQPLt8/mkB3mn9Xz/9b6Et6+/Wt93Zf9/r+vf62nW/5+VLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJLv6alf8NXOo792fd79V3P9/7n+Xus81+tfu37fa9f7v65/zRcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ+X0Yq6ed/35tvQ/g7db3Xf8f1vWf5vp9r9dfrfO83dvf1xcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ4+7DWD3t/oOnnXf/1eZ52vuu1v/np73vOv/TrPu5vu/T1l/5wgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIHn9fRj83Hpe/2o93//a+r5Pm391/b7r/lzPs66/Wtd/2v5c84UBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUDiPgx+yXp/wGq9b2B9fp3/aetfW/fnadbfa7XuzzrP9forXxgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSvvw9jPV/+q3na/qzn+6/PX1vnud7/p81z/b7Xrvfzev1rvjAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgedx/Gel48P3e9n+v9B+vz6/zr+teeNv86D/wvXxgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACTfPp9PehCAr80XBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJfwDMEzjFwWwpnwAAAABJRU5ErkJggg==" alt="QR code vers signal-tni.netlify.app" width="260" height="260">
       <div>
         <span class="kick">Partager le dossier</span>
         <h2>Scannez pour lire le dossier sur votre téléphone</h2>
         <p>Ce QR code ouvre directement ce site. Vous retrouverez les deux articles, les chiffres clés et toutes les sources.</p>
         <div class="url"><code>signal-tni.netlify.app</code><button class="copy" id="copy" type="button">Copier le lien</button></div>
       </div>
+      <img class="qr" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhAAAAIQCAIAAABfYsDeAAAK/ElEQVR4Xu3dQY7cyBVFUcvQDrT/JfYa0vDM8EB9H6TfIFXnjFmBz8gCLjiJ+Pb5fP4FAH/n33/3AAD8l2AAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAyff01C/48ePHL/w1/++vv/6aNmXd/3X9a+v8T7Pup/flV6z/bytfGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJOf3Yayuz3N/mqfdf7DOs/5eb19/tb7vtevf69o6/9s97f/HFwYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMnj7sNYPe28+Ked1389z7r/6zzX6z/Nuj+rdT/f7mnve/37XvOFAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFA8vr7MPi59T6A9bz+9fnV9frr/qzW+dd51vXX59d5+LP5wgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIHEfxh/u+v6Dp61/7e3vu95vsb4vfzZfGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJK+/D8N5/e9y/Xtd3/ewrv926/te/76rp83zdr4wAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIHncfxnr+Pj+37ud6f4D1f+/+r562/9fW9+X38oUBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUByfh/Ger8C/JPW/8/r+xiu11+t+7O6Xp/fyxcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ+X0Y6/n+6/n46/qrp82zWue/tv5e6/zX66+u5189bX++2jzr+67W/7eVLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJJvn88nPUiznne/nl+/rn9tnf/aV9ufp73v2739//l6fl8YACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAk39NT/6Dr8/3X8+Kv51nXf/v8q/V9V9frX/++q/V9nzb/Os+163nW3+uaLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJJvn88nPfinePv59ev863n6T1t/tb7vtev9vLbO/3b+f37OFwYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAMn5fRjX5+mv59dfz3Ntfd/V9f5cz7962vuu86z7eb3+2637s1p/r6fxhQFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQHJ+H8bTrOfdP+38evP/Xtf7+bT1V9f//9f7c22d/9r17+ULA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOA5Ht66sGuz6Nf11/Po3/a+qv1fdfn1/1ZPW2e1dPmX3+vp82/zvPV+MIAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACA5vw/j+nz8t59fv86/7ufbrfuzWvdznWdd/2nePv+16/+Hdf1rvjAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEjO78O4tp7Xf32+/DrP6nr+p1n383p/1nm+muv9v7b+vm9/35UvDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAkvP7MNbz4tfz6K9dz3O9P9frfzXX+7n+v63zrM+/3fq+6/6vz7+dLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJLz+zDW8+LX8+tX6zyrdf7reb6a6/28Xv9p1vd92v//0+Zf9+dpfGEAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJCc34dxff77et7901zvz+p6nvX3WudZ11+t86yu57+2zr/u57o+v5cvDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAkvP7MFZf7bz79X3X+wNWb5/nadb9XK3rX///rNb5rz1tnqfxhQFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQPLt8/mkB3mn9Xz/9b6Et6+/Wt93Zf9/r+vf62nW/5+VLwwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMAJLv6alf8NXOo792fd79V3P9/7n+Xus81+tfu37fa9f7v65/zRcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ+X0Yq6ed/35tvQ/g7db3Xf8f1vWf5vp9r9dfrfO83dvf1xcGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJ4+7DWD3t/oOnnXf/1eZ52vuu1v/np73vOv/TrPu5vu/T1l/5wgAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIBEMABLBACARDAASwQAgEQwAEsEAIHn9fRj83Hpe/2o93//a+r5Pm391/b7r/lzPs66/Wtd/2v5c84UBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUDiPgx+yXp/wGq9b2B9fp3/aetfW/fnadbfa7XuzzrP9forXxgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSvvw9jPV/+q3na/qzn+6/PX1vnud7/p81z/b7Xrvfzev1rvjAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgEA4BEMABIBAOARDAASAQDgEQwAEgedx/Gel48P3e9n+v9B+vz6/zr+teeNv86D/wvXxgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACSCAUAiGAAkggFAIhgAJIIBQCIYACTfPp9PehCAr80XBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgCJYACQCAYAiWAAkAgGAIlgAJAIBgDJfwDMEzjFwWwpnwAAAABJRU5ErkJggg==" alt="QR code vers signal-tni.netlify.app" width="300" height="300">
     </div>
   </div>
 </section>
@@ -546,23 +629,21 @@ body.pres .pnav{display:flex}
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
   addEventListener('keydown',e=>{
     if(e.target.closest('input,textarea'))return;
-    if(e.key==='p'||e.key==='P'){setPres(!document.body.classList.contains('pres'))}
-    else if(document.body.classList.contains('pres')&&(e.key==='ArrowRight'||e.key==='PageDown')){e.preventDefault();go(cur+1)}
-    else if(document.body.classList.contains('pres')&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();go(cur-1)}
+    const on=document.body.classList.contains('pres');
+    if(e.key==='p'||e.key==='P'){setPres(!on)}
+    else if(on&&(e.key==='ArrowRight'||e.key==='PageDown')){e.preventDefault();go(cur+1)}
+    else if(on&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();go(cur-1)}
   });
   try{if(localStorage.getItem('signal-pres')==='1'||location.hash==='#presentation')setPres(true)}catch(e){}
 
   const bar=document.getElementById('bar');
   const navs=[...document.querySelectorAll('.nav a')];
-  const rails=[...document.querySelectorAll('.rail a')];
   const ids=navs.map(a=>a.getAttribute('href').slice(1));
   const onScroll=()=>{
     const h=document.documentElement.scrollHeight-innerHeight;
     bar.style.width=(h>0?scrollY/h*100:0)+'%';
     let active='';for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)active=id}
     navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+active));
-    let r='';for(const a of rails){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<160)r=a.getAttribute('href')}
-    rails.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===r));
     let c=0;marks.forEach((m,i)=>{if(m.getBoundingClientRect().top<innerHeight*.45)c=i});cur=c;pos.textContent='Repère '+(cur+1)+'/'+total;
   };
   addEventListener('scroll',onScroll,{passive:true});onScroll();
